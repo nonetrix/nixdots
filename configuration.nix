@@ -17,6 +17,7 @@ in {
     ./terminal/newsboat.nix
     ./terminal/bat.nix
     ./terminal/yazi.nix
+    ./terminal/btop.nix
     ./graphical/kitty.nix
     ./graphical/tk-themes/gtk.nix
     ./graphical/tk-themes/qt.nix
