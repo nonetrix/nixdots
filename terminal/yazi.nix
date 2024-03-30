@@ -136,7 +136,7 @@ in {
           "preview_hovered" = {
             "underline" = true;
           };
-          "syntect_theme" = "~/.config/yazi/Catppuccin-mocha.tmTheme";
+          "syntect_theme" = "/home/noah/.config/bat/themes/catppuccin.tmTheme";
           "tab_active" = {
             "bg" = "#cdd6f4";
             "fg" = "#1e1e2e";
