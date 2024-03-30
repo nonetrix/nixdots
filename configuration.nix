@@ -16,6 +16,7 @@ in {
     ./terminal/unconfigured.nix
     ./terminal/newsboat.nix
     ./terminal/bat.nix
+    ./terminal/yazi.nix
     ./graphical/kitty.nix
     ./graphical/tk-themes/gtk.nix
     ./graphical/tk-themes/qt.nix

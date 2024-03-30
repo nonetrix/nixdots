@@ -23,7 +23,6 @@ in {
     # Should help some aplications find fonts
     fontDir.enable = true;
     fontconfig.hinting.style = "slight";
-    fontconfig.subpixel.rgba = "rgb";  
-
+    fontconfig.subpixel.rgba = "rgb";
   };
 }
