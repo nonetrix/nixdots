@@ -72,7 +72,7 @@ in {
         bindm = $mod, mouse:273, resizewindow
 
         bind = $mod, c, killactive
-        bind = $mod, q, exit
+        bind = $mod, q, exec, shutdown-menu
 
         # Programs
         bind = $mod, B, exec, firefox
