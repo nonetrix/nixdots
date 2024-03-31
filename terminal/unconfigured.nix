@@ -8,8 +8,6 @@
     skim
     # Makes tree of files
     tree
-    # SHows system stats e.g. CPU usage, memory usage
-    btop
     # Shows GPU usage stats
     nvtopPackages.amd
     # Makes games go broom broom? Doesn't seem to have a effect, but why not?
@@ -68,8 +66,6 @@
     # Tor client, not to be confused with browser
     tor
     # TODO: Use this over Dolphin
-    # Terminal file manager
-    yazi
     # Hex viewer
     hexyl
     # YouTube downloader, also supports other sites like the hub ig if that's your thing
@@ -93,5 +89,6 @@
     kbd
     # Allows extacting rar stuff
     unrar-wrapper
+    bottom
   ];
 }
