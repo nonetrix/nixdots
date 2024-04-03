@@ -83,7 +83,5 @@
     pasystray
     # Graphical Neovim client
     neovide
-    # Terminal
-    foot
   ];
 }
