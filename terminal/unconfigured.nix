@@ -8,8 +8,6 @@
     skim
     # Makes tree of files
     tree
-    # Shows GPU usage stats
-    nvtopPackages.amd
     # Makes games go broom broom? Doesn't seem to have a effect, but why not?
     gamemode
     # Downloads things
@@ -89,8 +87,6 @@
     kbd
     # Allows extacting rar stuff
     unrar-wrapper
-    # System monitor
-    bottom
     # Encryption
     gnupg
   ];
