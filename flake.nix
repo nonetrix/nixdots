@@ -15,8 +15,8 @@
 
     # TODO: Remove fork once merged
     # This allows for workspaces to be split with multiple monitors, often breaks with Hyprland updates
-    split-monitor-workspaces = {
-      url = "github:chriselrod/split-monitor-workspaces/patch-1";
+    hyprsplit = {
+      url = "github:shezdy/hyprsplit";
       inputs.hyprland.follows = "hyprland";
     };
 

@@ -12,7 +12,7 @@ in {
 
       plugins = [
         # This allows for workspaces to be split with multiple monitors, often breaks with Hyprland updates
-        inputs.split-monitor-workspaces.packages.${pkgs.system}.split-monitor-workspaces
+        inputs.hyprsplit.packages.${pkgs.system}.hyprsplit
       ];
 
       # TODO: I think there is more home managerery way to do this?
@@ -28,8 +28,8 @@ in {
               in
                 builtins.toString (x + 1 - (c * 10));
             in ''
-              bind = $mod, ${ws}, split-workspace, ${toString (x + 1)}
-              bind = $mod SHIFT, ${ws}, split-movetoworkspace, ${toString (x + 1)}
+              bind = $mod, ${ws}, split:workspace, ${toString (x + 1)}
+              bind = $mod SHIFT, ${ws}, split:movetoworkspace, ${toString (x + 1)}
             ''
           )
           10)}

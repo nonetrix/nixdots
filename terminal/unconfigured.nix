@@ -89,6 +89,9 @@
     kbd
     # Allows extacting rar stuff
     unrar-wrapper
+    # System monitor
     bottom
+    # Encryption
+    gnupg
   ];
 }
