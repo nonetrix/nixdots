@@ -4,8 +4,7 @@
     enable = true;
     listenAddresses = [
       {
-        addr = "127.0.0.1";
-        port = 420;
+        addr = "0.0.0.0";
       }
     ];
   };
