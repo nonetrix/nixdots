@@ -22,7 +22,7 @@
             kitty -e sudo reboot now
             ;;
         "Exit Hyprland 󰍃")
-            hyprctl dispatch exit                                                                         
+            hyprctl dispatch exit
             ;;
         *)
             echo "Invalid option"

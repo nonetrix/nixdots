@@ -88,9 +88,9 @@ in {
       theme[process_end]="#cba6f7"
 
     '';
-      programs.btop = {
-        package = pkgs.btop.override  {
-          rocmSupport = true;
+    programs.btop = {
+      package = pkgs.btop.override {
+        rocmSupport = true;
       };
 
       enable = true;
