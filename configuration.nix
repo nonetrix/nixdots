@@ -14,7 +14,6 @@ in {
     ./terminal/neofetch/neofetch.nix
     ./terminal/nvim.nix
     ./terminal/unconfigured.nix
-    ./terminal/newsboat.nix
     ./terminal/bat.nix
     ./terminal/yazi.nix
     ./terminal/btop.nix
