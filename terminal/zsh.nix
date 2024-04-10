@@ -1,4 +1,4 @@
-{pkgs, ...}: let
+{...}: let
   global = import ../global-var.nix;
 in {
   programs.zsh.enable = true;
