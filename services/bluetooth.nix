@@ -8,8 +8,4 @@
       };
     };
   };
-
-  environment.systemPackages = [
-    pkgs.blueberry
-  ];
 }
