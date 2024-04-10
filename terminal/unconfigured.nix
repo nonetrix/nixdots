@@ -89,5 +89,7 @@
     unrar-wrapper
     # Encryption
     gnupg
+    # Bluetooth manager
+    bluetuith
   ];
 }
