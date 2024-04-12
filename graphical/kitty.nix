@@ -6,9 +6,9 @@ in {
       enable = true;
       font.name = "JetBrainsMono Nerd Font";
       theme = "Catppuccin-Mocha";
-      extraConfig = ''
-        background_opacity 0.9
-      '';
+      settings = {
+        background_opacity = "0.9";
+      };
     };
   };
 }
