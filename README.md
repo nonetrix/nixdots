@@ -16,7 +16,6 @@ Please note that unless you have an AMD GPU, a 165Hz monitor, the same username,
 - Look into disabling the 2nd display when in TTY
 - Later look into replacing login manager with Cosmic one if it becomes viable
 - Consider switching to Cosmic completely when it's fully out and has good Nix support
-- Install and set up Open Tablet Driver
 - Write config for server and phone via Termux fork and Flakes
 - Organize code
 - Generally clean code
