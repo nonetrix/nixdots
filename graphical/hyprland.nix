@@ -15,8 +15,10 @@ in {
         inputs.hyprsplit.packages.${pkgs.system}.hyprsplit
       ];
 
+      # TODO: Redo comments
       settings = {
         "$mod" = "SUPER";
+
         bind =
           [
             ", XF86AudioPlay, exec, playerctl play-pause"
@@ -61,6 +63,7 @@ in {
               )
               10)
           );
+
         binde = [
           ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%+"
           ", XF86AudioLowerVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%-"
@@ -69,17 +72,19 @@ in {
           "$mod CTRL, k, resizeactive, 0 -10"
           "$mod CTRL, j, resizeactive, 0 10"
         ];
+
         bindm = [
           "$mod, mouse:272, movewindow"
           "$mod, mouse:273, resizewindow"
-
         ];
+
         decoration = {
           rounding = 8;
           blurls = [
             "waybar"
             "launcher"
           ];
+
           blur = {
             enabled = true;
             size = 5;
@@ -92,32 +97,37 @@ in {
           border_size = 2;
           "col.active_border" = "rgba(74c7ecff)";
           "col.inactive_border" = "rgba(1e1e2eff)";
-
         };
+
         input = {
           follow_mouse = 1;
           mouse_refocus = false;
           accel_profile = "flat";
         };
+
         misc = {
           disable_hyprland_logo = true;
         };
+
         monitor = [
           "DP-1, 1920x1200, 1920x0, 1"
           "DP-2, 1920x1080@165, 0x0, 1, vrr, 1 "
         ];
+
         layerrule = [
           "ignorealpha, waybar"
           "ignorealpha, launcher"
         ];
+
         windowrulev2 = [
-          "noanim, class:^(com.gabm.satty)$
-"
+          "noanim, class:^(com.gabm.satty)$"
         ];
+
         animation = [
           "workspaces, 1, 5, default, slidevert"
           "windows, 1, 5, default, slide"
         ];
+
         exec-once = [
           "waybar"
           "fcitx5"
