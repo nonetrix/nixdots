@@ -25,7 +25,7 @@ in {
             ", XF86AudioNext, exec, playerctl next"
             ", XF86AudioPrev, exec, playerctl previous"
             "CTRL, Print, exec, satty-shot"
-            ", Print, exec, hyprshot -m output"
+            ", Print, exec, hyprshot -m output -o ~/Pictures/Screenshots"
             "$mod, p, exec, wl-copy $(hyprpicker)"
             "$mod, h, movefocus, l"
             "$mod, l, movefocus, r"
