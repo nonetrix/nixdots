@@ -5,8 +5,8 @@
 }: let
   global = import ./global-var.nix;
 in {
-  home-manager.users.noah.home.stateVersion = "23.05";
-  system.stateVersion = "25.05";
+  home-manager.users.noah.home.stateVersion = "24.05";
+  system.stateVersion = "24.05";
 
   imports = [
     ./hardware-configuration.nix
