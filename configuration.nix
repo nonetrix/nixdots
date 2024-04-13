@@ -29,6 +29,7 @@ in {
     ./graphical/steam.nix
     ./graphical/wpaperd.nix
     ./graphical/satty.nix
+    ./graphical/firefox.nix
     ./amd-gpu.nix
     ./misc/udev.nix
     ./misc/ntp.nix

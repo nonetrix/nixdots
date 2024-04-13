@@ -27,6 +27,7 @@
   outputs = {
     nixpkgs,
     home-manager,
+    nur,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -38,11 +39,13 @@
         modules = [
           ./configuration.nix
           # Allows for home manager to be used
+          nur.nixosModules.nur
           home-manager.nixosModules.home-manager
           {
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
+              sharedModules = [ nur.hmModules.nur ];
             };
           }
         ];
