@@ -13,7 +13,12 @@ in {
           furiganaize
           stylus
           youtube-shorts-block
+          violentmonkey
         ];
+
+        settings = {
+          "browser.uiCustomization.state" = (builtins.readFile ./firefox-uistate.json);
+        };
 
         extraConfig =  builtins.readFile(builtins.fetchurl {
           url = "https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js";
