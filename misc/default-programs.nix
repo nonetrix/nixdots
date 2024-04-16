@@ -1,26 +1,6 @@
 {pkgs, ...}: let
   global = import ../global-var.nix;
 in {
-  # TODO: Remove Dolphin shit add desktop file for Yazi call it a day
-  # Not sure why this works and seems hacky, might be missing something?
-  systemd.user.services.plasma-dolphin = {
-    unitConfig = {
-      Description = "Dolphin file manager";
-      PartOf = ["graphical-session.target"];
-    };
-    path = ["/run/current-system/sw"];
-    environment = {
-      # TODO: Why is this here?
-      # don't add this if you are not wayland
-      QT_QPA_PLATFORM = "wayland";
-    };
-    serviceConfig = {
-      Type = "dbus";
-      BusName = "org.freedesktop.FileManager1";
-      ExecStart = "${pkgs.dolphin}/bin/dolphin";
-    };
-  };
-
   # TODO: Remove this abomination when there is better way to set default terminal, GNOME devs to blame once again... Sigh
   # Sets default terminal
   environment.systemPackages = with pkgs; [
@@ -59,7 +39,7 @@ in {
         "image/avif" = ["imv.desktop"];
         "image/svg" = ["imv.desktop"];
         "image/gif" = ["imv.desktop"];
-        "inode/directory" = ["org.kde.dolphin.desktop"];
+        "inode/directory" = ["yazi.desktop"];
         "text/plain" = ["neovide.desktop"];
         "text/reg" = ["neovide.desktop"];
         "application/zip" = ["org.kde.ark.desktop"];

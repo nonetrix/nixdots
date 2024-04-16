@@ -70,13 +70,6 @@
     godot_4
     # Allows for tweaks with Valve Proton e.g. Regedit
     protontricks
-    # TODO: Replace with Yazi
-    # a file browser
-    libsForQt5.dolphin
-    # Fixes video tumbnails in Dolphin
-    libsForQt5.ffmpegthumbs
-    # Fixes drives in Dolphin?
-    libsForQt5.kio-extras
     # A color picker
     hyprpicker
     # Audio in system tray

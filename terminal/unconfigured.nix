@@ -63,7 +63,6 @@
     ncdu
     # Tor client, not to be confused with browser
     tor
-    # TODO: Use this over Dolphin
     # Hex viewer
     hexyl
     # YouTube downloader, also supports other sites like the hub ig if that's your thing

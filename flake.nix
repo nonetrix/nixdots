@@ -45,7 +45,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              sharedModules = [ nur.hmModules.nur ];
+              sharedModules = [nur.hmModules.nur];
             };
           }
         ];
