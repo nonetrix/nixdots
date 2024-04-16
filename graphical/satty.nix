@@ -7,7 +7,7 @@ in {
       copy-command = "wl-copy"
 
       [font]
-      family = "iosevka"
+      family = "iosevka Nerd Font"
       style = "Bold"
     '';
   };
