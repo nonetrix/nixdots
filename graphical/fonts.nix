@@ -17,7 +17,7 @@ in {
       noto-fonts-cjk-sans # Chinese, Japanese, Korean fonts
       noto-fonts-cjk-serif
       noto-fonts-emoji
-      (nerdfonts.override {fonts = ["JetBrainsMono"];}) # Nerdfonts adds nice symbols
+      (nerdfonts.override {fonts = ["Iosevka"];}) # Nerdfonts adds nice symbols
       ubuntu_font_family
       liberation_ttf
     ];

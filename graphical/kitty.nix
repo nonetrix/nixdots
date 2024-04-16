@@ -4,7 +4,7 @@ in {
   home-manager.users.${global.username} = {...}: {
     programs.kitty = {
       enable = true;
-      font.name = "JetBrainsMono Nerd Font";
+      font.name = "iosevka";
       theme = "Catppuccin-Mocha";
       settings = {
         background_opacity = "0.9";

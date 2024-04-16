@@ -12,7 +12,7 @@ in {
       dpi-aware=no
       icon-theme=Papirus-Dark
       width=40
-      font=JetBrainsMono Nerd Font:size=20
+      font=iosevka:size=20
       line-height=20
       fields=name,generic,comment,categories,filename,keywords
       terminal=kitty -e

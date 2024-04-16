@@ -42,7 +42,7 @@ in {
           background-color: alpha(@base, 0.9);
           border: 2px solid @sapphire;
           border-radius: 8px;
-          font-family: "JetBrainsMono Nerd Font";
+          font-family: "iosevka";
           color: @text;
         }
 
