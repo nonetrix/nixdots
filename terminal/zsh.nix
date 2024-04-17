@@ -76,6 +76,7 @@ in {
             {name = "jeffreytse/zsh-vi-mode";}
             {name = "chisui/zsh-nix-shell";}
             {name = "nix-community/nix-zsh-completions";}
+            {name = "zsh-users/zsh-completions";}
           ];
         };
       };

@@ -22,6 +22,24 @@ in {
           firefox-color
         ];
 
+bookmarks = [
+  {
+    toolbar = true;
+    name = "toolbar";
+    bookmarks = [
+      {
+        name = "Linux";
+        bookmarks = [
+          {
+            name = "Phoronix";
+            url = "https://www.phoronix.com/";
+          }
+        ];
+      }
+    ];
+  }
+];
+
         settings = {
           "browser.uiCustomization.state" = builtins.readFile ./firefox-uistate.json;
         };
@@ -32,6 +50,7 @@ in {
         });
 
         search = {
+          force = true;
           engines = {
             "NixOS Wiki" = {
               urls = [{template = "https://nixos.wiki/index.php?search={searchTerms}";}];
