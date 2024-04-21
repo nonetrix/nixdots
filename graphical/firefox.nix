@@ -38,6 +38,47 @@ in {
                   }
                 ];
               }
+              {
+                name = "Nix";
+                bookmarks = [
+                  {
+                    name = "Nixpkgs package search";
+                    url = "https://search.nixos.org/packages";
+                  }
+                  {
+                    name = "Nixpkg option search";
+                    url = "https://search.nixos.org/options";
+                  }
+                  {
+                    name = "Nixpkgs Github";
+                    url = "https://github.com/NixOS/nixpkgs";
+                  }
+                  {
+                    name = "Nix PR tracker";
+                    url = "https://nixpk.gs/pr-tracker.html";
+                  }
+                  {
+                    name = "NixOS Wiki";
+                    url = "https://nixos.wiki/wiki/Main_Page";
+                  }
+                  {
+                    name = "NixOS Manual";
+                    url = "https://nixos.org/manual/nixos/stable/";
+                  }
+                  {
+                    name = "Home Manager option search";
+                    url = "https://home-manager-options.extranix.com/";
+                  }
+                  {
+                    name = "Noogle";
+                    url = "https://noogle.dev/";
+                  }
+                  {
+                    name = "Nix package versions";
+                    url = "https://lazamar.co.uk/nix-versions/";
+                  }
+                ];
+              }
             ];
           }
         ];
