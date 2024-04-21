@@ -24,8 +24,6 @@
     obs-studio
     # A art/image editing program
     krita
-    # A music client
-    spotify
     # A video editor
     kdenlive
     # A 3D modeling software with ROCm (Radeon Open Compute platform) support

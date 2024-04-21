@@ -22,19 +22,25 @@
 
     # Extra packages not in Nixpkgs
     nur.url = "github:nix-community/NUR";
+
+    # Spotify customization
+    spicetify-nix.url = "github:A1ca7raz/spicetify-nix";
   };
 
   outputs = {
     nixpkgs,
     home-manager,
     nur,
+    spicetify-nix,
     ...
   } @ inputs: let
     system = "x86_64-linux";
   in {
     nixosConfigurations = {
       nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
+        specialArgs = {
+          inherit inputs;
+        };
         system = "x86_64-linux";
         modules = [
           ./configuration.nix
@@ -45,7 +51,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              sharedModules = [nur.hmModules.nur];
+              sharedModules = [nur.hmModules.nur spicetify-nix.homeManagerModule];
             };
           }
         ];

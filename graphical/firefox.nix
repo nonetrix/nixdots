@@ -22,23 +22,23 @@ in {
           firefox-color
         ];
 
-bookmarks = [
-  {
-    toolbar = true;
-    name = "toolbar";
-    bookmarks = [
-      {
-        name = "Linux";
         bookmarks = [
           {
-            name = "Phoronix";
-            url = "https://www.phoronix.com/";
+            toolbar = true;
+            name = "toolbar";
+            bookmarks = [
+              {
+                name = "Linux";
+                bookmarks = [
+                  {
+                    name = "Phoronix";
+                    url = "https://www.phoronix.com/";
+                  }
+                ];
+              }
+            ];
           }
         ];
-      }
-    ];
-  }
-];
 
         settings = {
           "browser.uiCustomization.state" = builtins.readFile ./firefox-uistate.json;

@@ -30,6 +30,7 @@ in {
     ./graphical/wpaperd.nix
     ./graphical/satty.nix
     ./graphical/firefox.nix
+    ./graphical/spotify.nix
     ./amd-gpu.nix
     ./misc/udev.nix
     ./misc/ntp.nix
