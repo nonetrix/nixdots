@@ -35,6 +35,7 @@ in {
             "$mod SHIFT, l, movewindow, r"
             "$mod SHIFT, k, movewindow, u"
             "$mod SHIFT, j, movewindow, d"
+            "$mod, slash, togglesplit"
             "$mod, mouse_down, split:workspace, e-1"
             "$mod, mouse_up, split:workspace, e+1"
             "$mod, t, togglefloating"
