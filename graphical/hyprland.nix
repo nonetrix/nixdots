@@ -64,6 +64,10 @@ in {
               10)
           );
 
+        dwindle = {
+          preserve_split = true;
+        };
+
         binde = [
           ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%+"
           ", XF86AudioLowerVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%-"
