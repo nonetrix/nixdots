@@ -43,6 +43,7 @@ in {
             "$mod, q, exec, shutdown-menu"
             "$mod, B, exec, firefox"
             "$mod, f, exec, kitty -e yazi"
+            "alt, f4, exec, hyprctl kill"
             "$mod, Return, exec, kitty"
             "$mod, Space, exec, fuzzel"
             "$mod, E, exec, bemoji"
