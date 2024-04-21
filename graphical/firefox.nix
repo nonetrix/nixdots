@@ -18,6 +18,8 @@ in {
           furiganaize
           stylus
           youtube-shorts-block
+          sponsorblock
+          control-panel-for-twitter
           violentmonkey
           firefox-color
         ];
