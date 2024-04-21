@@ -44,7 +44,7 @@ in {
             "$mod, B, exec, firefox"
             "$mod, Return, exec, kitty"
             "$mod, Space, exec, fuzzel"
-            "$mod, E, exec, BEMOJI_PICKER_CMD='fuzzel -p 🔍  -d' bemoji"
+            "$mod, E, exec, bemoji"
             "$mod, a, exec, kitty -e ollama run mixtral"
             "$mod SHIFT, a, exec, llm-actions"
           ]
