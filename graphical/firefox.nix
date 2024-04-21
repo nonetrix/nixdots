@@ -44,6 +44,7 @@ in {
 
         settings = {
           "browser.uiCustomization.state" = builtins.readFile ./firefox-uistate.json;
+          "general.autoScroll" = true;
         };
 
         extraConfig = builtins.readFile (builtins.fetchurl {
