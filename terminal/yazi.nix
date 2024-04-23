@@ -4,6 +4,11 @@ in {
   home-manager.users.${global.username} = {...}: {
     programs.yazi = {
       enable = true;
+      keymap = {
+        manager.append_keymap = [
+          { run = "shell --confirm 'ripdrag $@'"; on = [ "g" "r" ]; }
+        ];
+      };
       theme = {
         "filetype" = {
           "rules" = [

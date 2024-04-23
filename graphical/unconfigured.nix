@@ -74,5 +74,7 @@
     pasystray
     # Graphical Neovim client
     neovide
+    # Allows for drag and drop from terminal
+    ripdrag
   ];
 }
