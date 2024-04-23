@@ -14,7 +14,6 @@ in {
   };
 
   home-manager.users.${global.username} = {...}: {
-    # TODO: change tab menu when selecting files
     programs = {
       # Nice shell prompt
       starship = {

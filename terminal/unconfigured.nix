@@ -14,9 +14,6 @@
     wget
     # Version control
     git
-    # TODO: Likely don't need this with Pipewire, but works for now
-    # Manages "alsa" audio
-    alsa-utils
     # TODO: Somehow make this prioritize Spotify over anything else
     # Allows to pause and play media
     playerctl

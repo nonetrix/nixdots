@@ -1,4 +1,3 @@
-# TODO: This file is incomplete
 {
   config,
   pkgs,
