@@ -240,15 +240,15 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1713378991,
-        "narHash": "sha256-y1f0BQ8/4YjG/A2Wf/Q8wZuGaYfi2f/d/yexrZ3BvbE=",
-        "owner": "A1ca7raz",
+        "lastModified": 1713811188,
+        "narHash": "sha256-O73IvD7tQbu3o07xYbMRou42HsnhaqwZns7WB86nv+s=",
+        "owner": "MichaelPachec0",
         "repo": "spicetify-nix",
-        "rev": "fa18cc1ff37076b8cbdea4a937b7aa1f809bcdc2",
+        "rev": "c18af4479a39aa93d72c753a1450527d6de1baf0",
         "type": "github"
       },
       "original": {
-        "owner": "A1ca7raz",
+        "owner": "MichaelPachec0",
         "repo": "spicetify-nix",
         "type": "github"
       }

@@ -24,7 +24,7 @@
     nur.url = "github:nix-community/NUR";
 
     # Spotify customization
-    spicetify-nix.url = "github:A1ca7raz/spicetify-nix";
+    spicetify-nix.url = "github:MichaelPachec0/spicetify-nix";
   };
 
   outputs = {
