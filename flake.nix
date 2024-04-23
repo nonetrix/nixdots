@@ -25,6 +25,8 @@
 
     # Spotify customization
     spicetify-nix.url = "github:MichaelPachec0/spicetify-nix";
+
+    hosts.url = "github:StevenBlack/hosts";
   };
 
   outputs = {
@@ -32,6 +34,7 @@
     home-manager,
     nur,
     spicetify-nix,
+    hosts,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -47,6 +50,16 @@
           # Allows for home manager to be used
           nur.nixosModules.nur
           home-manager.nixosModules.home-manager
+          # TODO: Too dumb to figure out why this can't be seperated into it's own file, whatever...
+          hosts.nixosModule {
+            networking.stevenBlackHosts = {
+              enable = true;
+              blockFakenews = false;
+              blockGambling = true;
+              blockPorn = false; # This is bit revealing isn't it..?
+              blockSocial = false;
+            };
+          }
           {
             home-manager = {
               useGlobalPkgs = true;
