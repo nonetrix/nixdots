@@ -51,7 +51,8 @@
           nur.nixosModules.nur
           home-manager.nixosModules.home-manager
           # TODO: Too dumb to figure out why this can't be seperated into it's own file, whatever...
-          hosts.nixosModule {
+          hosts.nixosModule
+          {
             networking.stevenBlackHosts = {
               enable = true;
               blockFakenews = false;

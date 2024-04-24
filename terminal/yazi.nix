@@ -6,7 +6,10 @@ in {
       enable = true;
       keymap = {
         manager.append_keymap = [
-          { run = "shell --confirm 'ripdrag $@'"; on = [ "g" "r" ]; }
+          {
+            run = "shell --confirm 'ripdrag $@'";
+            on = ["g" "r"];
+          }
         ];
       };
       theme = {
