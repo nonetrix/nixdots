@@ -10,234 +10,234 @@ in {
         ];
       };
       theme = {
-        "filetype" = {
-          "rules" = [
+        filetype = {
+          rules = [
             {
-              "fg" = "#94e2d5";
-              "mime" = "image/*";
+              fg = "#94e2d5";
+              mime = "image/*";
             }
             {
-              "fg" = "#f9e2af";
-              "mime" = "video/*";
+              fg = "#f9e2af";
+              mime = "video/*";
             }
             {
-              "fg" = "#f9e2af";
-              "mime" = "audio/*";
+              fg = "#f9e2af";
+              mime = "audio/*";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/zip";
+              fg = "#f5c2e7";
+              mime = "application/zip";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/gzip";
+              fg = "#f5c2e7";
+              mime = "application/gzip";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/x-tar";
+              fg = "#f5c2e7";
+              mime = "application/x-tar";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/x-bzip";
+              fg = "#f5c2e7";
+              mime = "application/x-bzip";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/x-bzip2";
+              fg = "#f5c2e7";
+              mime = "application/x-bzip2";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/x-7z-compressed";
+              fg = "#f5c2e7";
+              mime = "application/x-7z-compressed";
             }
             {
-              "fg" = "#f5c2e7";
-              "mime" = "application/x-rar";
+              fg = "#f5c2e7";
+              mime = "application/x-rar";
             }
             {
-              "fg" = "#cdd6f4";
-              "name" = "*";
+              fg = "#cdd6f4";
+              name = "*";
             }
             {
-              "fg" = "#89b4fa";
-              "name" = "*/";
+              fg = "#89b4fa";
+              name = "*/";
             }
           ];
         };
-        "help" = {
-          "desc" = {
-            "fg" = "#9399b2";
+        help = {
+          desc = {
+            fg = "#9399b2";
           };
-          "exec" = {
-            "fg" = "#94e2d5";
+          exec = {
+            fg = "#94e2d5";
           };
-          "footer" = {
-            "bg" = "#cdd6f4";
-            "fg" = "#45475a";
+          footer = {
+            bg = "#cdd6f4";
+            fg = "#45475a";
           };
-          "hovered" = {
-            "bg" = "#585b70";
-            "bold" = true;
+          hovered = {
+            bg = "#585b70";
+            bold = true;
           };
-          "on" = {
-            "fg" = "#f5c2e7";
-          };
-        };
-        "input" = {
-          "border" = {
-            "fg" = "#89b4fa";
-          };
-          "selected" = {
-            "reversed" = true;
-          };
-          "title" = {
-          };
-          "value" = {
+          on = {
+            fg = "#f5c2e7";
           };
         };
-        "manager" = {
-          "border_style" = {
-            "fg" = "#7f849c";
+        input = {
+          border = {
+            fg = "#89b4fa";
           };
-          "border_symbol" = "│";
-          "count_copied" = {
-            "bg" = "#a6e3a1";
-            "fg" = "#1e1e2e";
+          selected = {
+            reversed = true;
           };
-          "count_cut" = {
-            "bg" = "#f38ba8";
-            "fg" = "#1e1e2e";
+          title = {
           };
-          "count_selected" = {
-            "bg" = "#89b4fa";
-            "fg" = "#1e1e2e";
-          };
-          "cwd" = {
-            "fg" = "#94e2d5";
-          };
-          "find_keyword" = {
-            "fg" = "#f9e2af";
-            "italic" = true;
-          };
-          "find_position" = {
-            "bg" = "reset";
-            "fg" = "#f5c2e7";
-            "italic" = true;
-          };
-          "hovered" = {
-            "bg" = "#89b4fa";
-            "fg" = "#1e1e2e";
-          };
-          "marker_copied" = {
-            "bg" = "#a6e3a1";
-            "fg" = "#a6e3a1";
-          };
-          "marker_cut" = {
-            "bg" = "#f38ba8";
-            "fg" = "#f38ba8";
-          };
-          "marker_selected" = {
-            "bg" = "#89b4fa";
-            "fg" = "#89b4fa";
-          };
-          "preview_hovered" = {
-            "underline" = true;
-          };
-          "syntect_theme" = "/home/noah/.config/bat/themes/catppuccin.tmTheme";
-          "tab_active" = {
-            "bg" = "#cdd6f4";
-            "fg" = "#1e1e2e";
-          };
-          "tab_inactive" = {
-            "bg" = "#45475a";
-            "fg" = "#cdd6f4";
-          };
-          "tab_width" = 1;
-        };
-        "select" = {
-          "active" = {
-            "fg" = "#f5c2e7";
-          };
-          "border" = {
-            "fg" = "#89b4fa";
-          };
-          "inactive" = {
+          value = {
           };
         };
-        "status" = {
-          "mode_normal" = {
-            "bg" = "#89b4fa";
-            "bold" = true;
-            "fg" = "#1e1e2e";
+        manager = {
+          border_style = {
+            fg = "#7f849c";
           };
-          "mode_select" = {
-            "bg" = "#a6e3a1";
-            "bold" = true;
-            "fg" = "#1e1e2e";
+          border_symbol = "│";
+          count_copied = {
+            bg = "#a6e3a1";
+            fg = "#1e1e2e";
           };
-          "mode_unset" = {
-            "bg" = "#f2cdcd";
-            "bold" = true;
-            "fg" = "#1e1e2e";
+          count_cut = {
+            bg = "#f38ba8";
+            fg = "#1e1e2e";
           };
-          "permissions_r" = {
-            "fg" = "#f9e2af";
+          count_selected = {
+            bg = "#89b4fa";
+            fg = "#1e1e2e";
           };
-          "permissions_s" = {
-            "fg" = "#7f849c";
+          cwd = {
+            fg = "#94e2d5";
           };
-          "permissions_t" = {
-            "fg" = "#89b4fa";
+          find_keyword = {
+            fg = "#f9e2af";
+            italic = true;
           };
-          "permissions_w" = {
-            "fg" = "#f38ba8";
+          find_position = {
+            bg = "reset";
+            fg = "#f5c2e7";
+            italic = true;
           };
-          "permissions_x" = {
-            "fg" = "#a6e3a1";
+          hovered = {
+            bg = "#89b4fa";
+            fg = "#1e1e2e";
           };
-          "progress_error" = {
-            "bg" = "#45475a";
-            "fg" = "#f38ba8";
+          marker_copied = {
+            bg = "#a6e3a1";
+            fg = "#a6e3a1";
           };
-          "progress_label" = {
-            "bold" = true;
-            "fg" = "#ffffff";
+          marker_cut = {
+            bg = "#f38ba8";
+            fg = "#f38ba8";
           };
-          "progress_normal" = {
-            "bg" = "#45475a";
-            "fg" = "#89b4fa";
+          marker_selected = {
+            bg = "#89b4fa";
+            fg = "#89b4fa";
           };
-          "separator_close" = "";
-          "separator_open" = "";
-          "separator_style" = {
-            "bg" = "#45475a";
-            "fg" = "#45475a";
+          preview_hovered = {
+            underline = true;
+          };
+          syntect_theme = "/home/noah/.config/bat/themes/catppuccin.tmTheme";
+          tab_active = {
+            bg = "#cdd6f4";
+            fg = "#1e1e2e";
+          };
+          tab_inactive = {
+            bg = "#45475a";
+            fg = "#cdd6f4";
+          };
+          tab_width = 1;
+        };
+        select = {
+          active = {
+            fg = "#f5c2e7";
+          };
+          border = {
+            fg = "#89b4fa";
+          };
+          inactive = {
           };
         };
-        "tasks" = {
-          "border" = {
-            "fg" = "#89b4fa";
+        status = {
+          mode_normal = {
+            bg = "#89b4fa";
+            bold = true;
+            fg = "#1e1e2e";
           };
-          "hovered" = {
-            "underline" = true;
+          mode_select = {
+            bg = "#a6e3a1";
+            bold = true;
+            fg = "#1e1e2e";
           };
-          "title" = {
+          mode_unset = {
+            bg = "#f2cdcd";
+            bold = true;
+            fg = "#1e1e2e";
+          };
+          permissions_r = {
+            fg = "#f9e2af";
+          };
+          permissions_s = {
+            fg = "#7f849c";
+          };
+          permissions_t = {
+            fg = "#89b4fa";
+          };
+          permissions_w = {
+            fg = "#f38ba8";
+          };
+          permissions_x = {
+            fg = "#a6e3a1";
+          };
+          progress_error = {
+            bg = "#45475a";
+            fg = "#f38ba8";
+          };
+          progress_label = {
+            bold = true;
+            fg = "#ffffff";
+          };
+          progress_normal = {
+            bg = "#45475a";
+            fg = "#89b4fa";
+          };
+          separator_close = "";
+          separator_open = "";
+          separator_style = {
+            bg = "#45475a";
+            fg = "#45475a";
           };
         };
-        "which" = {
-          "cand" = {
-            "fg" = "#94e2d5";
+        tasks = {
+          border = {
+            fg = "#89b4fa";
           };
-          "desc" = {
-            "fg" = "#f5c2e7";
+          hovered = {
+            underline = true;
           };
-          "mask" = {
-            "bg" = "#313244";
+          title = {
           };
-          "rest" = {
-            "fg" = "#9399b2";
+        };
+        which = {
+          cand = {
+            fg = "#94e2d5";
           };
-          "separator" = "  ";
-          "separator_style" = {
-            "fg" = "#585b70";
+          desc = {
+            fg = "#f5c2e7";
+          };
+          mask = {
+            bg = "#313244";
+          };
+          rest = {
+            fg = "#9399b2";
+          };
+          separator = "  ";
+          separator_style = {
+            fg = "#585b70";
           };
         };
       };
