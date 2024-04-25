@@ -60,7 +60,6 @@ in {
         };
 
         initExtraFirst = ''
-          neofetch
           export PATH="$HOME/.local/bin:$PATH"
           # TODO: See if there is better way to set this? Seems not
           zstyle ':completion:*' menu select
