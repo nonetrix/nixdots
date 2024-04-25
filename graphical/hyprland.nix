@@ -148,6 +148,7 @@ in {
           "pasystray"
           "nm-applet"
           "wpaperd"
+          "mpv --no-video ${../misc/sound/start/start.wav}"
         ];
       };
     };
