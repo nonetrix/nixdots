@@ -139,6 +139,7 @@ in {
         animation = [
           "workspaces, 1, 5, default, slidevert"
           "windows, 1, 5, default, slide"
+          "layers, 1, 5, default, slide"
         ];
 
         exec-once = [
