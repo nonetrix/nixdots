@@ -11,12 +11,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland.url = "github:hyprwm/Hyprland";
+    hyprland.url = "github:hyprwm/Hyprland/d20ee312108d0e7879011cfffa3a83d06e48d29e";
 
     # TODO: Remove fork once merged
     # This allows for workspaces to be split with multiple monitors, often breaks with Hyprland updates
     hyprsplit = {
-      url = "github:shezdy/hyprsplit";
+      url = "github:shezdy/hyprsplit/ed317e19a8a4e46b339b2d28d1380b5ad1c24eaf";
       inputs.hyprland.follows = "hyprland";
     };
 

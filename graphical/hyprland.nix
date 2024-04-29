@@ -130,6 +130,7 @@ in {
         layerrule = [
           "ignorealpha, waybar"
           "ignorealpha, launcher"
+          "noanim,selection"
         ];
 
         windowrulev2 = [
