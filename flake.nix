@@ -12,13 +12,18 @@
     };
 
     # A Wayland compositor
-    hyprland.url = "github:hyprwm/Hyprland/d20ee312108d0e7879011cfffa3a83d06e48d29e";
+    hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
 
     # Allows for workspaces to be split across monitors like DWM
     hyprsplit = {
-      url = "github:shezdy/hyprsplit/ed317e19a8a4e46b339b2d28d1380b5ad1c24eaf";
+      url = "github:shezdy/hyprsplit";
       inputs.hyprland.follows = "hyprland";
     };
+
+    #Hyprspace = {
+    #  url = "github:KZDKM/Hyprspace";
+    #  inputs.hyprland.follows = "hyprland";
+    #};
 
     # Extra packages not in Nixpkgs
     nur.url = "github:nix-community/NUR";
@@ -28,6 +33,9 @@
 
     # Host file for blocking ad websites among other things
     hosts.url = "github:StevenBlack/hosts";
+
+    # A widget system for Wayland
+    ags.url = "github:Aylur/ags";
   };
 
   outputs = {
@@ -36,6 +44,7 @@
     nur,
     spicetify-nix,
     hosts,
+    ags,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -66,7 +75,7 @@
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
-              sharedModules = [nur.hmModules.nur spicetify-nix.homeManagerModule];
+              sharedModules = [nur.hmModules.nur spicetify-nix.homeManagerModule inputs.ags.homeManagerModules.default];
             };
           }
         ];

@@ -52,7 +52,7 @@ in {
           "grep" = "rg ";
           ".." = "cd ..";
           "tp" = "trash put";
-          "radar" = "curl https://sirocco.accuweather.com/nx_mosaic_640x480_public/sir/inmasiral_.gif | imv -";
+          "radar" = "curl https://sirocco.accuweather.com/nx_mosaic_640x480_public/sir/inmasiral_.gif | oculante -s";
           "forecast" = "curl wttr.in";
           "umatrix" = "unimatrix";
           "gsrun" = "gamescope -W 1920 -H 1080 -r 165";

@@ -31,6 +31,7 @@ in {
     ./graphical/satty.nix
     ./graphical/firefox.nix
     ./graphical/spotify.nix
+    ./graphical/ags/ags.nix
     ./amd-gpu.nix
     ./misc/udev.nix
     ./misc/ntp.nix
@@ -51,7 +52,6 @@ in {
     ./services/bluetooth.nix
     ./services/keyring.nix
     ./services/sshd.nix
-    ./services/mako.nix
     ./language-support/keyboard/mozc.nix
   ];
 

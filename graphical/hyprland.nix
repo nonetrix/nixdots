@@ -5,6 +5,7 @@ in {
   home-manager.users.${global.username} = {pkgs, ...}: {
     home.file.".icons/default".source = "${pkgs.catppuccin-cursors.mochaDark}/share/icons/Catppuccin-Mocha-Dark-Cursors";
 
+
     wayland.windowManager.hyprland = {
       # Uses package from flake pulling the newest Git version
       package = inputs.hyprland.packages.${pkgs.system}.hyprland;
@@ -13,6 +14,7 @@ in {
       plugins = [
         # This allows for workspaces to be split with multiple monitors, often breaks with Hyprland updates
         inputs.hyprsplit.packages.${pkgs.system}.hyprsplit
+        #inputs.Hyprspace.packages.${pkgs.system}.Hyprspace
       ];
 
       # TODO: Redo comments
@@ -38,15 +40,16 @@ in {
             "$mod, slash, togglesplit"
             "$mod, mouse_down, split:workspace, e-1"
             "$mod, mouse_up, split:workspace, e+1"
+            #"alt, tab, overview:toggle"
             "$mod, t, togglefloating"
             "$mod, c, killactive"
             "$mod, q, exec, shutdown-menu"
             "$mod, B, exec, firefox"
-            "$mod, f, exec, kitty -e yazi"
+            "$mod, y, exec, kitty -e yazi"
             "alt, f4, exec, hyprctl kill"
             "$mod, Return, exec, kitty"
             "$mod, Space, exec, fuzzel"
-            "$mod, E, exec, bemoji"
+            "$mod, E, exec, bemoji -n"
             "$mod, a, exec, kitty -e ollama run mixtral"
             "$mod SHIFT, a, exec, llm-actions"
           ]
@@ -71,6 +74,11 @@ in {
           preserve_split = true;
         };
 
+        debug = {
+          disable_logs = false;
+          enable_stdout_logs = true;
+        };
+
         binde = [
           ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%+"
           ", XF86AudioLowerVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%-"
@@ -88,8 +96,12 @@ in {
         decoration = {
           rounding = 8;
           blurls = [
-            "waybar"
+            "bar-0"
+            "bar-1"
             "launcher"
+            "notifications0"
+            "notifications1"
+            "mpris"
           ];
 
           blur = {
@@ -124,17 +136,26 @@ in {
 
         device = {
           name = "wacom-intuos-s-pen";
-          output = "DP-2";
+          #output = "DP-2";
+          #transform = 1;
         };
 
         layerrule = [
-          "ignorealpha, waybar"
+          "ignorealpha, bar-0"
+          "ignorealpha, bar-1"
+          "ignorealpha, notifications0"
+          "ignorealpha, notifications1"
+          "ignorealpha, mpris"
           "ignorealpha, launcher"
           "noanim,selection"
         ];
 
         windowrulev2 = [
           "noanim, class:^(com.gabm.satty)$"
+          "size 640 360, title:(Picture-in-Picture)"
+          "pin, title:^(Picture-in-Picture)$"
+          "move 1906 14, title:(Picture-in-Picture)"
+          "float, title:^(Picture-in-Picture)$"
         ];
 
         animation = [
@@ -144,10 +165,8 @@ in {
         ];
 
         exec-once = [
-          "waybar"
+          "ags"
           "fcitx5"
-          "pasystray"
-          "nm-applet"
           "wpaperd"
           "mpv --no-video --volume=150 ${../misc/sound/start/start.wav}"
         ];

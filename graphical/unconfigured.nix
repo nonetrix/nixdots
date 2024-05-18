@@ -11,7 +11,7 @@
     # A PDF viewer
     zathura
     # A image viewer, currently disable due to CVEs
-    imv
+    oculante
     # A video player
     mpv
     # A archive viewer, might replace
@@ -52,8 +52,6 @@
     slurp
     # A AI upscaler
     upscayl
-    # Gives WiFi info in status bar
-    networkmanagerapplet
     # A Discord client
     vesktop
     # Torrenting for the seveen seas
@@ -70,8 +68,6 @@
     protontricks
     # A color picker
     hyprpicker
-    # Audio in system tray
-    pasystray
     # Graphical Neovim client
     neovide
     # Allows for drag and drop from terminal
