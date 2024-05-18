@@ -1,4 +1,3 @@
-# home.nix
 {inputs, ...}: let
   global = import ../global-var.nix;
 in {
