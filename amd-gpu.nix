@@ -12,6 +12,8 @@
       rocmPackages.clr.icd
       rocm-opencl-icd
       rocm-opencl-runtime
+      libvdpau-va-gl
+      vaapiVdpau
     ];
   };
 

@@ -52,6 +52,7 @@ in {
     ./services/bluetooth.nix
     ./services/keyring.nix
     ./services/sshd.nix
+    ./services/flatpak.nix
     ./language-support/keyboard/mozc.nix
   ];
 

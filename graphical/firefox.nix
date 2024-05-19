@@ -87,6 +87,7 @@ in {
           "browser.uiCustomization.state" = builtins.readFile ./firefox-uistate.json;
           "general.autoScroll" = true;
           "widget.use-xdg-desktop-portal.file-picker" = 1;
+          "media.hardware-video-decoding.force-enabled" = true;
         };
 
         extraConfig = builtins.readFile (builtins.fetchurl {
