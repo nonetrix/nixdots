@@ -32,6 +32,7 @@ in {
     ./graphical/firefox.nix
     ./graphical/spotify.nix
     ./graphical/ags/ags.nix
+    ./graphical/mpv.nix
     ./amd-gpu.nix
     ./misc/udev.nix
     ./misc/ntp.nix

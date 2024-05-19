@@ -12,8 +12,9 @@
       rocmPackages.clr.icd
       rocm-opencl-icd
       rocm-opencl-runtime
+      # TODO: Seems to not be working, VP8 and HVEC don't worky
+      #libva
       libvdpau-va-gl
-      vaapiVdpau
     ];
   };
 
