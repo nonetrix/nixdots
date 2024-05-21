@@ -89,6 +89,7 @@ in {
           "widget.use-xdg-desktop-portal.file-picker" = 1;
           "media.hardware-video-decoding.force-enabled" = true;
           "font.name-list.emoji" = "Joypixels";
+          "browser.tabs.inTitlebar" = 0;
         };
 
         extraConfig = builtins.readFile (builtins.fetchurl {
