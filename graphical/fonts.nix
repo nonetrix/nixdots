@@ -1,6 +1,8 @@
 {pkgs, ...}: let
   global = import ../global-var.nix;
 in {
+  nixpkgs.config.joypixels.acceptLicense = true;
+
   home-manager.users.${global.username} = {...}: {
     dconf.settings = {
       "org/gnome/desktop/interface" = {
@@ -16,7 +18,7 @@ in {
       noto-fonts-extra
       noto-fonts-cjk-sans # Chinese, Japanese, Korean fonts
       noto-fonts-cjk-serif
-      noto-fonts-emoji
+      joypixels # Oh no a propritery font, anways...
       (nerdfonts.override {fonts = ["Iosevka"];}) # Nerdfonts adds nice symbols
       ubuntu_font_family
       liberation_ttf

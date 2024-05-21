@@ -88,11 +88,12 @@ in {
           "general.autoScroll" = true;
           "widget.use-xdg-desktop-portal.file-picker" = 1;
           "media.hardware-video-decoding.force-enabled" = true;
+          "font.name-list.emoji" = "Joypixels";
         };
 
         extraConfig = builtins.readFile (builtins.fetchurl {
           url = "https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js";
-          sha256 = "0rxnpwyw983af6ipdjv002n7k61f1rjs12612dsx16y267rakki5";
+          sha256 = "0vfn3s7q4gm939a5cim1jlrr8k0f5pm4kxxsv1d9bwvv10pmz7pn";
         });
 
         search = {
