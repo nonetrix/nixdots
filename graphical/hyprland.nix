@@ -1,6 +1,8 @@
 {inputs, ...}: let
   global = import ../global-var.nix;
 in {
+  programs.hyprland.enable = true;
+
   home-manager.users.${global.username} = {pkgs, ...}: {
     home.file.".icons/default".source = "${pkgs.catppuccin-cursors.mochaDark}/share/icons/Catppuccin-Mocha-Dark-Cursors";
 

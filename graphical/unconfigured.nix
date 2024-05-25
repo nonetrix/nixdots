@@ -72,5 +72,8 @@
     neovide
     # Allows for drag and drop from terminal
     ripdrag
+    # Tumbnails for KDE stuff
+    libsForQt5.ffmpegthumbs
+    libsForQt5.kio-extras
   ];
 }
