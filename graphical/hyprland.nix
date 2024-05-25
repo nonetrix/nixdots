@@ -6,7 +6,6 @@ in {
   home-manager.users.${global.username} = {pkgs, ...}: {
     home.file.".icons/default".source = "${pkgs.catppuccin-cursors.mochaDark}/share/icons/Catppuccin-Mocha-Dark-Cursors";
 
-
     wayland.windowManager.hyprland = {
       # Uses package from flake pulling the newest Git version
       package = inputs.hyprland.packages.${pkgs.system}.hyprland;
