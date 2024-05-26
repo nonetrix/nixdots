@@ -2,10 +2,14 @@
   global = import ../global-var.nix;
 in {
   home-manager.users.${global.username} = {...}: {
-    home.file = {
-      "~/.config/mpv/mpv.conf".text = ''
-        hwdec=auto
-      '';
+    programs.mpv = {
+      enable = true;
+      bindings = {
+        F11 = "cycle fullscreen";
+      };
+      config = {
+        hwdec = "auto";
+      };
     };
   };
 }
