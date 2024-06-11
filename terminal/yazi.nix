@@ -1,3 +1,4 @@
+
 {...}: let
   global = import ../global-var.nix;
 in {
@@ -7,7 +8,7 @@ in {
       keymap = {
         manager.append_keymap = [
           {
-            run = "shell --confirm 'ripdrag $@'";
+            run = "shell --confirm 'ripdrag \"$@\"'";
             on = ["g" "r"];
           }
         ];
@@ -126,7 +127,7 @@ in {
             italic = true;
           };
           hovered = {
-            bg = "#89b4fa";
+            bg = "#f38ba8";
             fg = "#1e1e2e";
           };
           marker_copied = {

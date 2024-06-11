@@ -87,5 +87,7 @@
     gnupg
     # Bluetooth manager
     bluetuith
+    # Brightness control
+    ddcutil
   ];
 }

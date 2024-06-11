@@ -75,5 +75,7 @@
     # Tumbnails for KDE stuff
     libsForQt5.ffmpegthumbs
     libsForQt5.kio-extras
+    # Wii U emu
+    cemu
   ];
 }

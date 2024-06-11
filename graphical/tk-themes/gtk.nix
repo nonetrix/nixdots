@@ -16,15 +16,15 @@ in {
 
       # Cursor themes
       cursorTheme = {
-        name = "Catppuccin-Mocha-Dark-Cursors";
+        name = "catppuccin-mocha-dark-cursors";
         package = pkgs.catppuccin-cursors.mochaDark;
       };
 
       # Theme configuration
       theme = {
-        name = "Catppuccin-Mocha-Standard-Sapphire-Dark";
+        name = "Catppuccin-Mocha-Standard-Red-Dark";
         package = pkgs.catppuccin-gtk.override {
-          accents = ["sapphire"];
+          accents = ["red"];
           variant = "mocha";
         };
       };

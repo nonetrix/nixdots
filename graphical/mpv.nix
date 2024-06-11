@@ -6,6 +6,7 @@ in {
       enable = true;
       bindings = {
         F11 = "cycle fullscreen";
+        F2 = "screenshot";
       };
       config = {
         hwdec = "auto";

@@ -26,6 +26,7 @@ in {
     ./graphical/fonts.nix
     ./graphical/virt-manager.nix
     ./graphical/unconfigured.nix
+    ./graphical/emulators.nix
     ./graphical/steam.nix
     ./graphical/wpaperd.nix
     ./graphical/satty.nix
@@ -42,6 +43,7 @@ in {
     ./misc/shell-scripts/satty-shot.nix
     ./misc/shell-scripts/sha256-from-url.nix
     ./misc/shell-scripts/llm-actions.nix
+    ./misc/shell-scripts/brightness-ctrl.nix
     ./misc/default-programs.nix
     ./misc/kernel.nix
     ./services/ollama.nix

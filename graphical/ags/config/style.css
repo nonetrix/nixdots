@@ -2,13 +2,14 @@ window.bar {
     background-color: alpha(#1e1e2e, 0.9);
     color: #cdd6f4;
     font-family: "iosevka Nerd Font";
-    border-radius: 8px;
-    border: 2px solid #74c7ec;
+    border-radius: 99px;
+    border: 2px solid #f38ba8;
 }
 
 button {
     background-color: transparent;
     color: #cdd6f4;
+    border-radius: 99px;
 }
 
 button:active {
@@ -20,7 +21,7 @@ label {
 }
 
 .workspaces button.focused {
-    background-color: #74c7ec;
+    background-color: #f38ba8;
     color: #1e1e2e;
 }
 
@@ -47,7 +48,7 @@ highlight {
     color: #cdd6f4;
     font-family: "iosevka Nerd Font";
     border-radius: 8px;
-    border: 2px solid #74c7ec;
+    border: 2px solid #f38ba8;
 }
 
 .player .img {
@@ -164,7 +165,7 @@ window.notification-popups box.notifications {
     color: #cdd6f4;
     font-family: "iosevka Nerd Font";
     border-radius: 8px;
-    border: 2px solid #74c7ec;
+    border: 2px solid #f38ba8;
 }
 
 .notification.critical {

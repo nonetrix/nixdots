@@ -16,9 +16,13 @@ import { NotificationPopups } from "./notificationPopups.js"
 const date = Variable("", {
     poll: [1000, () => {
         const now = new Date();
-        return `${now.getHours()}:${now.getMinutes()}:${now.getSeconds()} ${now.toLocaleString('default', { month: 'short' })} ${now.getDate()}.`;
+        const hours = (now.getHours() % 12) || 12; // Convert 0 to 12
+        const period = now.getHours() >= 12 ? 'PM' : 'AM';
+        const minutes = now.getMinutes().toString().padStart(2, '0');
+        return `${hours}:${minutes} ${period}, ${now.toLocaleString('default', { month: 'short' })} ${now.getDate()}  `;
     }],
 });
+
 
 function Workspaces(monitor) {
     const activeId = hyprland.active.workspace.bind("id")
@@ -114,8 +118,8 @@ function Bar(monitor = 0) {
         name: `bar-${monitor}`, // name has to be unique
         class_name: "bar",
         monitor,
-        anchor: ["bottom", "left", "right"],
-        margins: [0, 10, 8, 10],
+        anchor: ["top", "left", "right"],
+        margins: [4, 8, 0, 8],
         exclusivity: "exclusive",
         child: Widget.CenterBox({
             start_widget: Left(monitor),
@@ -131,7 +135,7 @@ App.config({
         Bar(0),
         Bar(1),
         Shade,
-        NotificationPopups(),
+        NotificationPopups(1),
     ],
 })
 

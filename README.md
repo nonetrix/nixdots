@@ -6,14 +6,25 @@ This repository contains my NixOS system configurations. It is not meant to be f
 ## Installation:
 Please note that unless you have an AMD GPU, a 165Hz monitor, the same username, and the same disk name as I do, you might need to do some hacking. As of now, I have not rewritten the installation instructions to take Flakes into account.
 
+## Neat features
+- Monitor brightness control on desktop with `ddcutil` laptop panels untested
+- Local LLM intergration with Ollama
+- Consistant QT and GTK themes
+- Customized and debloated Firefox
+- Adblocking hosts file
+- Screenlocking with display dimming to warn
+- Media control volume menu
+- IME input support
+
 ## TODO:
 - Rewrite instructions
-- Finalize NeoVim configs
-- Look into VimWiki
+- Finalize Neovim configs
+- Look into Vimwiki
 - Write configs for laptop "server" for some kind of file server and sync
-- Add hosts file back, maybe with a Systemd job to update them
 - Look into disabling the 2nd display when in TTY
 - Later look into replacing login manager with Cosmic one if it becomes viable
 - Consider switching to Cosmic completely when it's fully out and has good Nix support
 - Organize code
 - Generally clean code
+- Fix bar sometimes displaying workspaces in wrong order
+- Add quick settings

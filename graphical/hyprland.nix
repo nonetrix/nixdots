@@ -4,7 +4,89 @@ in {
   programs.hyprland.enable = true;
 
   home-manager.users.${global.username} = {pkgs, ...}: {
-    home.file.".icons/default".source = "${pkgs.catppuccin-cursors.mochaDark}/share/icons/Catppuccin-Mocha-Dark-Cursors";
+    home.file.".icons/default".source = "${pkgs.catppuccin-cursors.mochaDark}/share/icons/catppuccin-mocha-dark-cursors";
+
+    services.hypridle = {
+      enable = true;
+      settings = {
+        general = {
+          after_sleep_cmd = "hyprctl dispatch dpms on";
+          ignore_dbus_inhibit = false;
+          lock_cmd = "hyprlock";
+        };
+
+        listener = [
+          {
+            timeout = 450;
+            on-timeout = "brightness-ctrl set 50";
+            on-resume = "brightness-ctrl set 100";
+          }
+          {
+            timeout = 500;
+            on-timeout = "hyprlock";
+          }
+          {
+            timeout = 800;
+            on-timeout = "hyprctl dispatch dpms off";
+            on-resume = "hyprctl dispatch dpms on";
+          }
+        ];
+      };
+    };
+
+    programs.hyprlock = {
+      enable = true;
+      settings = {
+        general = {
+          ignore_empty_input = true;
+        };
+
+        background = [
+          {
+            path = "screenshot";
+            blur_passes = 3;
+            blur_size = 8;
+          }
+        ];
+
+        label = [
+          {
+            text = "Welcome back, $USER";
+            monitor = "";
+            font_size = 30;
+            size = "200, 50";
+            position = "0, 70";
+            halign = "center";
+            valign = "center";
+          }
+          {
+            text = "$TIME";
+            monitor = "";
+            font_size = 48;
+            size = "200, 50";
+            position = "0, 120";
+            halign = "center";
+            valign = "center";
+          }
+        ];
+
+        input-field = [
+          {
+            size = "200, 50";
+            position = "0, 0";
+            monitor = "";
+            dots_center = true;
+            fade_on_empty = false;
+            font_color = "rgb(202, 211, 245)";
+            inner_color = "rgb(91, 96, 120)";
+            outer_color = "rgb(24, 25, 38)";
+            outline_thickness = 5;
+            placeholder_text = "Password...";
+            shadow_passes = 2;
+          }
+        ];
+      };
+    };
 
     wayland.windowManager.hyprland = {
       # Uses package from flake pulling the newest Git version
@@ -26,6 +108,10 @@ in {
             ", XF86AudioPlay, exec, playerctl play-pause"
             ", XF86AudioNext, exec, playerctl next"
             ", XF86AudioPrev, exec, playerctl previous"
+            # Annoyingly my keyboard uses fn + f11 or f12 to control keyboard backlight only if the firmware was open source :/
+            "$mod, f11, exec, brightness-ctrl down"
+            "$mod, f12, exec, brightness-ctrl up"
+            "$mod SHIFT, f12, exec, brightness-ctrl full"
             "CTRL, Print, exec, satty-shot"
             ", Print, exec, hyprshot -m output -o ~/Pictures/Screenshots"
             "$mod, p, exec, wl-copy $(hyprpicker)"
@@ -51,6 +137,7 @@ in {
             "$mod, Space, exec, fuzzel"
             "$mod, E, exec, bemoji -n"
             "$mod, a, exec, kitty -e ollama run mixtral"
+            "$mod SHIFT, escape, exec, hyprlock"
             "$mod SHIFT, a, exec, llm-actions"
           ]
           ++ (
@@ -94,7 +181,7 @@ in {
         ];
 
         decoration = {
-          rounding = 8;
+          rounding = 12;
           blurls = [
             "bar-0"
             "bar-1"
@@ -106,8 +193,9 @@ in {
 
           blur = {
             enabled = true;
-            size = 5;
-            passes = 3;
+            #size = 5;
+            #passes = 3;
+            brightness = 0.7;
           };
         };
 
@@ -115,7 +203,7 @@ in {
           gaps_in = 5;
           gaps_out = 10;
           border_size = 2;
-          "col.active_border" = "rgba(74c7ecff)";
+          "col.active_border" = "rgba(f38ba8ff)";
           "col.inactive_border" = "rgba(1e1e2eff)";
         };
 
@@ -136,8 +224,6 @@ in {
 
         device = {
           name = "wacom-intuos-s-pen";
-          #output = "DP-2";
-          #transform = 1;
         };
 
         layerrule = [
@@ -159,8 +245,6 @@ in {
         ];
 
         animation = [
-          "workspaces, 1, 5, default, slidevert"
-          "windows, 1, 5, default, slide"
           "layers, 1, 5, default, slide"
         ];
 
