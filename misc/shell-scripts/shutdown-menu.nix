@@ -7,6 +7,7 @@
     options=(
         "Shutdown "
         "Reboot "
+        "Suspend 󰤄"
         "Exit Hyprland 󰍃"
     )
 
@@ -16,10 +17,13 @@
     # TODO: Find way to do this without root
     case $selected_option in
         "Shutdown ")
-            kitty -e sudo shutdown now
+            systemctl poweroff
             ;;
         "Reboot ")
-            kitty -e sudo reboot now
+            systemctl reboot
+            ;;
+        "Suspend 󰤄")
+            systemctl suspend        
             ;;
         "Exit Hyprland 󰍃")
             hyprctl dispatch exit
