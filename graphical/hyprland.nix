@@ -1,7 +1,10 @@
-{inputs, ...}: let
+{inputs, pkgs, ...}: let
   global = import ../global-var.nix;
 in {
-  programs.hyprland.enable = true;
+  programs.hyprland = {
+    enable = true;
+    package = inputs.hyprland.packages.${pkgs.system}.hyprland;
+  };
 
   home-manager.users.${global.username} = {pkgs, ...}: {
     home.file.".icons/default".source = "${pkgs.catppuccin-cursors.mochaDark}/share/icons/catppuccin-mocha-dark-cursors";
@@ -161,10 +164,10 @@ in {
           preserve_split = true;
         };
 
-        debug = {
-          disable_logs = false;
-          enable_stdout_logs = true;
-        };
+        #debug = {
+        #  disable_logs = false;
+        #  enable_stdout_logs = true;
+        #};
 
         binde = [
           ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%+"
