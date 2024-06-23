@@ -2,19 +2,15 @@
   boot.initrd.kernelModules = ["amdgpu"];
   services.xserver.videoDrivers = ["amdgpu"];
 
-  hardware.opengl = {
+  hardware.graphics = {
     enable = true;
-    driSupport = true;
-    driSupport32Bit = true; # Let's 32Bit GPU accelrated aplications run
+    enable32Bit = true; # Let's 32Bit GPU accelrated aplications run
 
     # System-wide packages for ROCm (Radeon Open Compute), e.g. AI, etc
     extraPackages = with pkgs; [
       rocmPackages.clr.icd
       rocm-opencl-icd
       rocm-opencl-runtime
-      # TODO: Seems to not be working, VP8 and HVEC don't worky
-      #libva
-      libvdpau-va-gl
     ];
   };
 

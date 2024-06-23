@@ -1,7 +1,7 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    # A audio settings app in GTK
-    pavucontrol
+    # A audio settings app in QT
+    lxqt.pavucontrol-qt
     # A web browser
     brave
     # Flash card program
@@ -75,5 +75,6 @@
     # Tumbnails for KDE stuff
     libsForQt5.ffmpegthumbs
     libsForQt5.kio-extras
+    ladybird
   ];
 }

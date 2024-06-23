@@ -10,8 +10,8 @@ in {
 
       # Icon theme configuration
       iconTheme = {
-        name = "Papirus-Dark";
-        package = pkgs.papirus-icon-theme;
+        name = "Tela-red-dark";
+        package = pkgs.tela-icon-theme;
       };
 
       # Cursor themes
@@ -22,11 +22,13 @@ in {
 
       # Theme configuration
       theme = {
-        name = "Catppuccin-Mocha-Standard-Red-Dark";
-        package = pkgs.catppuccin-gtk.override {
-          accents = ["red"];
-          variant = "mocha";
-        };
+        #name = "Catppuccin-Mocha-Standard-Red-Dark";
+        name = "Colloid-Dark-Catppuccin";
+        package = pkgs.colloid-gtk-theme.override {tweaks = ["catppuccin"];};
+        #package = pkgs.catppuccin-gtk.override {
+        #accents = ["red"];
+        #variant = "mocha";
+        #};
       };
     };
   };

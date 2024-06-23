@@ -25,7 +25,7 @@ in {
     # Default Breeze theme
     libsForQt5.breeze-qt5
     # Nice icons
-    papirus-icon-theme
+    tela-icon-theme
   ];
 
   # Sets the program that sets the QT theme
@@ -47,13 +47,13 @@ in {
       # Selects the theme in qt5/6ct, again, I feel like I don't need this really
       ".config/qt6ct/qt6ct.conf".text = ''
         [Appearance]
-        icon_theme=Papirus-Dark
+        icon_theme=Tela-red-dark
         style=kvantum
       '';
 
       ".config/qt5ct/qt5ct.conf".text = ''
         [Appearance]
-        icon_theme=Papirus-Dark
+        icon_theme=Tela-red-dark
         style=kvantum
       '';
     };

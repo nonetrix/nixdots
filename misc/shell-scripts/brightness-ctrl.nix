@@ -1,4 +1,4 @@
-{ pkgs, ... }: let
+{pkgs, ...}: let
   brightness-ctrl = pkgs.writeShellScriptBin "brightness-ctrl" ''
     #!/bin/bash
 
@@ -40,5 +40,5 @@
     esac
   '';
 in {
-  environment.systemPackages = [ brightness-ctrl ];
+  environment.systemPackages = [brightness-ctrl];
 }

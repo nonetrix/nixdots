@@ -23,7 +23,7 @@
             systemctl reboot
             ;;
         "Suspend 󰤄")
-            systemctl suspend        
+            systemctl suspend
             ;;
         "Exit Hyprland 󰍃")
             hyprctl dispatch exit

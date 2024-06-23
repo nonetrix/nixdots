@@ -1,4 +1,4 @@
-{pkgs, ...}: let
+{...}: let
   global = import ../global-var.nix;
 in {
   programs.zsh.enable = true;
@@ -14,7 +14,11 @@ in {
     };
   };
 
-  home-manager.users.${global.username} = {...}: {
+  home-manager.users.${global.username} = {
+    pkgs,
+    lib,
+    ...
+  }: {
     programs = {
       # Nice shell prompt
       starship = {
@@ -58,9 +62,11 @@ in {
           "umatrix" = "unimatrix";
           "gsrun" = "gamescope -W 1920 -H 1080 -r 165";
           "neovideo" = "neovide";
+          "nano" = "nvim";
         };
 
         initExtraFirst = ''
+          fastfetch
           export PATH="$HOME/.local/bin:$PATH"
           # TODO: See if there is better way to set this? Seems not
           zstyle ':completion:*' menu select
@@ -68,16 +74,29 @@ in {
 
         syntaxHighlighting.enable = true;
         autosuggestion.enable = true;
-        zplug = {
-          enable = true;
-          plugins = [
-            {name = "catppuccin/zsh-syntax-highlighting";}
-            {name = "jeffreytse/zsh-vi-mode";}
-            {name = "chisui/zsh-nix-shell";}
-            {name = "nix-community/nix-zsh-completions";}
-            {name = "zsh-users/zsh-completions";}
-          ];
-        };
+        enableCompletion = true;
+        plugins = [
+          {
+            name = "zsh-nix-shell";
+            file = "share/zsh-nix-shell/nix-shell.plugin.zsh";
+            src = pkgs.zsh-nix-shell;
+          }
+          {
+            name = "vi-mode";
+            src = pkgs.zsh-vi-mode;
+            file = "share/zsh-vi-mode/zsh-vi-mode.plugin.zsh";
+          }
+          {
+            name = "catppuccin-zsh-syntax-highlighting";
+            file = "themes/catppuccin_mocha-zsh-syntax-highlighting.zsh";
+            src = pkgs.fetchFromGitHub {
+              owner = "catppuccin";
+              repo = "zsh-syntax-highlighting";
+              rev = "06d519c20798f0ebe275fc3a8101841faaeee8ea";
+              sha256 = "Q7KmwUd9fblprL55W0Sf4g7lRcemnhjh4/v+TacJSfo=";
+            };
+          }
+        ];
       };
     };
   };

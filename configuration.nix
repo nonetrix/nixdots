@@ -21,8 +21,7 @@ in {
     ./graphical/tk-themes/gtk.nix
     ./graphical/tk-themes/qt.nix
     ./graphical/hyprland.nix
-    ./graphical/waybar.nix
-    ./graphical/fuzzel.nix
+    ./graphical/rofi.nix
     ./graphical/fonts.nix
     ./graphical/virt-manager.nix
     ./graphical/unconfigured.nix
@@ -49,7 +48,6 @@ in {
     ./services/ollama.nix
     ./services/pipewire.nix
     ./services/greetd.nix
-    ./services/polkit.nix
     ./services/docker.nix
     ./services/xdg-portal.nix
     ./services/bluetooth.nix

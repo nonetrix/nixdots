@@ -22,6 +22,7 @@ in {
           control-panel-for-twitter
           violentmonkey
           firefox-color
+          tridactyl
         ];
 
         bookmarks = [
@@ -87,7 +88,6 @@ in {
           "browser.uiCustomization.state" = builtins.readFile ./firefox-uistate.json;
           "general.autoScroll" = true;
           "widget.use-xdg-desktop-portal.file-picker" = 1;
-          "media.hardware-video-decoding.force-enabled" = true;
           "font.name-list.emoji" = "Joypixels";
           "browser.tabs.inTitlebar" = 0;
         };

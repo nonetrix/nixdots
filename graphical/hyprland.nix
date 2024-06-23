@@ -1,4 +1,8 @@
-{inputs, pkgs, ...}: let
+{
+  inputs,
+  pkgs,
+  ...
+}: let
   global = import ../global-var.nix;
 in {
   programs.hyprland = {
@@ -21,17 +25,12 @@ in {
         listener = [
           {
             timeout = 450;
-            on-timeout = "brightness-ctrl set 50";
+            on-timeout = "brightness-ctrl set 20";
             on-resume = "brightness-ctrl set 100";
           }
           {
             timeout = 500;
             on-timeout = "hyprlock";
-          }
-          {
-            timeout = 800;
-            on-timeout = "hyprctl dispatch dpms off";
-            on-resume = "hyprctl dispatch dpms on";
           }
         ];
       };
@@ -129,7 +128,7 @@ in {
             "$mod, slash, togglesplit"
             "$mod, mouse_down, split:workspace, e-1"
             "$mod, mouse_up, split:workspace, e+1"
-            #"alt, tab, overview:toggle"
+            "alt, tab, exec, rofi -show window"
             "$mod, t, togglefloating"
             "$mod, c, killactive"
             "$mod, q, exec, shutdown-menu"
@@ -137,8 +136,8 @@ in {
             "$mod, y, exec, kitty -e yazi"
             "alt, f4, exec, hyprctl kill"
             "$mod, Return, exec, kitty"
-            "$mod, Space, exec, fuzzel"
-            "$mod, E, exec, bemoji -n"
+            "$mod, Space, exec, rofi -show drun"
+            "$mod, E, exec, rofimoji"
             "$mod, a, exec, kitty -e ollama run mixtral"
             "$mod SHIFT, escape, exec, hyprlock"
             "$mod SHIFT, a, exec, llm-actions"
@@ -164,10 +163,11 @@ in {
           preserve_split = true;
         };
 
-        #debug = {
-        #  disable_logs = false;
-        #  enable_stdout_logs = true;
-        #};
+        debug = {
+          #disable_logs = false;
+          #enable_stdout_logs = true;
+          #damage_tracking = false;
+        };
 
         binde = [
           ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 1%+"
@@ -184,11 +184,17 @@ in {
         ];
 
         decoration = {
+          drop_shadow = true;
+          shadow_range = 300;
+          shadow_render_power = 4;
+          "col.shadow" = "rgba(1a1a1aaf)";
+          shadow_scale = 0.9;
+          shadow_offset = "0, 40";
           rounding = 12;
           blurls = [
             "bar-0"
             "bar-1"
-            "launcher"
+            "rofi"
             "notifications0"
             "notifications1"
             "mpris"
@@ -208,6 +214,10 @@ in {
           border_size = 2;
           "col.active_border" = "rgba(f38ba8ff)";
           "col.inactive_border" = "rgba(1e1e2eff)";
+        };
+
+        cursor = {
+          inactive_timeout = 5;
         };
 
         input = {
@@ -235,7 +245,7 @@ in {
           "ignorealpha, notifications0"
           "ignorealpha, notifications1"
           "ignorealpha, mpris"
-          "ignorealpha, launcher"
+          "ignorealpha, rofi"
           "noanim,selection"
         ];
 
@@ -245,6 +255,7 @@ in {
           "pin, title:^(Picture-in-Picture)$"
           "move 1906 14, title:(Picture-in-Picture)"
           "float, title:^(Picture-in-Picture)$"
+          "float, title:^(Authentication Required)$"
         ];
 
         animation = [
@@ -256,6 +267,7 @@ in {
           "fcitx5"
           "wpaperd"
           "mpv --no-video --volume=150 ${../misc/sound/start/start.wav}"
+          "${pkgs.lxqt.lxqt-policykit}/bin/lxqt-policykit-agent"
         ];
       };
     };
