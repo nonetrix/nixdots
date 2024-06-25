@@ -1,7 +1,11 @@
-{...}: {
+{inputs, ...}: {
+  imports = [
+    inputs.nix-gaming.nixosModules.pipewireLowLatency
+  ];
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
+    lowLatency.enable = true;
     pulse.enable = true;
     alsa = {
       enable = true;

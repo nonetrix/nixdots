@@ -5,6 +5,8 @@
     # Main package repo unstable verrsion
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    nix-gaming.url = "github:fufexan/nix-gaming";
+
     # Allows for changing user configs
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -43,6 +45,7 @@
     home-manager,
     nur,
     spicetify-nix,
+    nix-gaming,
     hosts,
     ags,
     ...

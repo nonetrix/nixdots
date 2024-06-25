@@ -5,7 +5,7 @@
     rpcs3
     ppsspp
     mupen64plus
-    dolphin
+    dolphin-emu
     cemu
     sameboy
     mgba
