@@ -8,9 +8,8 @@
 
     # System-wide packages for ROCm (Radeon Open Compute), e.g. AI, etc
     extraPackages = with pkgs; [
+      rocmPackages.clr
       rocmPackages.clr.icd
-      rocm-opencl-icd
-      rocm-opencl-runtime
     ];
   };
 

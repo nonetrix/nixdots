@@ -15,12 +15,11 @@ in {
   fonts = {
     packages = with pkgs; [
       noto-fonts
-      noto-fonts-extra
       noto-fonts-cjk-sans # Chinese, Japanese, Korean fonts
       noto-fonts-cjk-serif
       joypixels # Oh no a propritery font, anways...
-      (nerdfonts.override {fonts = ["Iosevka"];}) # Nerdfonts adds nice symbols
-      ubuntu_font_family
+      nerd-fonts.jetbrains-mono # Nerdfonts adds nice symbols
+      ubuntu-classic
       liberation_ttf
     ];
 

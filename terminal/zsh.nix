@@ -21,23 +21,8 @@ in {
   }: {
     programs = {
       # Nice shell prompt
-      starship = {
-        enable = true;
-
-        settings =
-          {
-            palette = "catppuccin_mocha";
-          }
-          // builtins.fromTOML (builtins.readFile
-            (pkgs.fetchFromGitHub
-              {
-                owner = "catppuccin";
-                repo = "starship";
-                rev = "5629d2356f62a9f2f8efad3ff37476c19969bd4f";
-                sha256 = "nsRuxQFKbQkyEI4TXgvAjcroVdG+heKX5Pauq/4Ota0=";
-              }
-              + /starship.toml));
-      };
+      # Theme/palette come from Stylix.
+      starship.enable = true;
 
       # Allows for you to quickly change directories
       zoxide = {
@@ -57,7 +42,7 @@ in {
           "grep" = "rg ";
           ".." = "cd ..";
           "tp" = "trash put";
-          "radar" = "curl https://sirocco.accuweather.com/nx_mosaic_640x480_public/sir/inmasiral_.gif | oculante -s";
+          "radar" = "curl https://sirocco.accuweather.com/nx_mosaic_640x480_public/sir/inmasiral_.gif | imv";
           "forecast" = "curl wttr.in";
           "umatrix" = "unimatrix";
           "gsrun" = "gamescope -W 1920 -H 1080 -r 165";
@@ -65,7 +50,7 @@ in {
           "nano" = "nvim";
         };
 
-        initExtraFirst = ''
+        initContent = lib.mkBefore ''
           fastfetch
           export PATH="$HOME/.local/bin:$PATH"
           # TODO: See if there is better way to set this? Seems not
@@ -85,16 +70,6 @@ in {
             name = "vi-mode";
             src = pkgs.zsh-vi-mode;
             file = "share/zsh-vi-mode/zsh-vi-mode.plugin.zsh";
-          }
-          {
-            name = "catppuccin-zsh-syntax-highlighting";
-            file = "themes/catppuccin_mocha-zsh-syntax-highlighting.zsh";
-            src = pkgs.fetchFromGitHub {
-              owner = "catppuccin";
-              repo = "zsh-syntax-highlighting";
-              rev = "06d519c20798f0ebe275fc3a8101841faaeee8ea";
-              sha256 = "Q7KmwUd9fblprL55W0Sf4g7lRcemnhjh4/v+TacJSfo=";
-            };
           }
         ];
       };

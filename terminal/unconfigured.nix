@@ -14,6 +14,8 @@
     wget
     # Version control
     git
+    # GitHub CLI (auth token for Nix's GitHub API requests)
+    gh
     # TODO: Somehow make this prioritize Spotify over anything else
     # Allows to pause and play media
     playerctl
@@ -27,10 +29,8 @@
     xdg-user-dirs
     # I forgor
     usbutils
-    # Neofetch but faster
+    # System info display
     fastfetch
-    # TODO: Either fix fastfetch and rice it, or switch back to Neofetch and rice it too
-    neofetch
     # Cool Matrix effect
     unimatrix
     # Better ls command
@@ -52,6 +52,8 @@
     trashy
     # Formats Nix files
     alejandra
+    # Terminal AI coding agent
+    opencode
     # Interact with clipboard from commandline
     wl-clipboard
     # Calculator
@@ -89,5 +91,7 @@
     bluetuith
     # Brightness control
     ddcutil
+    # GPU monitor (supports AMD, Adreno, Intel and NVIDIA)
+    nvtop
   ];
 }

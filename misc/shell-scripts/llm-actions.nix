@@ -2,7 +2,16 @@
   llm-actions = pkgs.writeShellScriptBin "llm-actions" ''
     #!/bin/sh
 
-    model="mixtral"
+    model="bonsai-2.5-27b"
+    api="http://127.0.0.1:8080/v1/chat/completions"
+    jq="${pkgs.jq}/bin/jq"
+
+    ask() {
+        curl -sS "$api" -H 'Content-Type: application/json' \
+            -d "$($jq -nc --arg model "$model" --arg prompt "$1" \
+                '{model:$model, messages:[{role:"user", content:$prompt}], temperature:1.0, stream:false}')" \
+            | $jq -r '.choices[0].message.content // .error.message // "no response"'
+    }
 
     text=$(wl-paste)
 
@@ -49,55 +58,56 @@
 
     case $selected_option in
         "Correct grammar")
-            ollama run $model "''${prompts[0]}" | wl-copy
+            ask "''${prompts[0]}" | wl-copy
             ;;
         "Convert to bullet point")
-            ollama run $model "''${prompts[1]}" | wl-copy
+            ask "''${prompts[1]}" | wl-copy
             ;;
         "Summarize")
-            ollama run $model "''${prompts[2]}" | wl-copy
+            ask "''${prompts[2]}" | wl-copy
             ;;
         "Paraphrase")
-            ollama run $model "''${prompts[3]}" | wl-copy
+            ask "''${prompts[3]}" | wl-copy
             ;;
         "Shorten")
-            ollama run $model "''${prompts[4]}" | wl-copy
+            ask "''${prompts[4]}" | wl-copy
             ;;
         "To English (inaccurate maybe)")
-            ollama run $model "''${prompts[5]}" | wl-copy
+            ask "''${prompts[5]}" | wl-copy
             ;;
         "Rewrite as neutral")
-            ollama run $model "''${prompts[6]}" | wl-copy
+            ask "''${prompts[6]}" | wl-copy
             ;;
         "Rewrite as casual")
-            ollama run $model "''${prompts[7]}" | wl-copy
+            ask "''${prompts[7]}" | wl-copy
             ;;
         "Rewrite as professional")
-            ollama run $model "''${prompts[8]}" | wl-copy
+            ask "''${prompts[8]}" | wl-copy
             ;;
         "Rewrite as happy")
-            ollama run $model "''${prompts[9]}" | wl-copy
+            ask "''${prompts[9]}" | wl-copy
             ;;
         "Rewrite as sad")
-            ollama run $model "''${prompts[10]}" | wl-copy
+            ask "''${prompts[10]}" | wl-copy
             ;;
         "Rewrite as angry")
-            ollama run $model "''${prompts[11]}" | wl-copy
+            ask "''${prompts[11]}" | wl-copy
             ;;
         "Rewrite as joking")
-            ollama run $model "''${prompts[12]}" | wl-copy
+            ask "''${prompts[12]}" | wl-copy
             ;;
         "Rewrite as kawaii")
-            ollama run $model "''${prompts[13]}" | wl-copy
+            ask "''${prompts[13]}" | wl-copy
             ;;
         "Rewrite as email")
-            ollama run $model "''${prompts[14]}" | wl-copy
+            ask "''${prompts[14]}" | wl-copy
             ;;
         "Emojiify")
-            ollama run $model "''${prompts[15]}" | wl-copy
+            ask "''${prompts[15]}" | wl-copy
             ;;
         "Unload the model")
-            curl http://localhost:11434/api/generate -d "{\"model\": \"''${model}\", \"keep_alive\": 0}"
+            curl -sS -X POST http://127.0.0.1:8080/models/unload -H 'Content-Type: application/json' \
+                -d "$($jq -nc --arg model "$model" '{model:$model}')"
             ;;
         *)
             echo "Invalid option"

@@ -1,24 +1,24 @@
-{pkgs, ...}: {
-  # Seems bloated, just manages display managers but shouldn't the display manager do that? Whatever
-  services.greetd = {
+{...}: let
+  global = import ../global-var.nix;
+in {
+  # Replaces tuigreet with Dux Greeter: a graphical greetd session running
+  # under the same Hyprland build as the desktop (see programs.hyprland.package).
+  programs.dms-greeter = {
     enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd Hyprland";
-        user = "greeter";
-      };
-    };
-  };
+    compositor = {
+      name = "hyprland";
+      # Greeter-only config: don't load the desktop's hyprland.lua/hyprsplit.
+      customConfig = ''
+        hl.env("DMS_RUN_GREETER", "1")
 
-  # TODO: Remove this if it's ever fixed OTB
-  systemd.services.greetd.serviceConfig = {
-    Type = "idle";
-    StandardInput = "tty";
-    StandardOutput = "tty";
-    StandardError = "journal"; # Without this errors will spam on screen
-    # Without these bootlogs will spam on screen
-    TTYReset = true;
-    TTYVHangup = true;
-    TTYVTDisallocate = true;
+        hl.config({
+          misc = {
+            disable_hyprland_logo = true
+          }
+        })
+      '';
+    };
+    # Pick up the user's DMS theme, fonts and wallpaper at the login screen.
+    configHome = "/home/${global.username}";
   };
 }

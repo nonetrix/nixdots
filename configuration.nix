@@ -4,34 +4,31 @@
 }: let
   global = import ./global-var.nix;
 in {
-  home-manager.users.noah.home.stateVersion = "24.05";
-  system.stateVersion = "24.05";
+  home-manager.users.noah.home.stateVersion = "26.11";
+  # Nixpkgs tracks nixos-unstable while Home Manager releases on 26.11.
+  home-manager.users.noah.home.enableNixpkgsReleaseCheck = false;
+  system.stateVersion = "26.11";
 
   imports = [
     ./hardware-configuration.nix
     ./terminal/zsh.nix
-    ./terminal/neofetch/neofetch.nix
-    ./terminal/nvim.nix
+    ./terminal/nvim.nix # NixVim
     ./terminal/unconfigured.nix
     ./terminal/bat.nix
     ./terminal/yazi.nix
     ./terminal/btop.nix
-    ./graphical/kitty.nix
-    ./graphical/tk-themes/gtk.nix
-    ./graphical/tk-themes/qt.nix
+    ./terminal/ghostty.nix
+    ./graphical/desktop-apps.nix
+    ./graphical/folio.nix
+    ./graphical/dms.nix
     ./graphical/hyprland.nix
-    ./graphical/rofi.nix
     ./graphical/fonts.nix
+    ./graphical/qt.nix
     ./graphical/virt-manager.nix
     ./graphical/unconfigured.nix
-    ./graphical/emulators.nix
     ./graphical/steam.nix
-    ./graphical/wpaperd.nix
     ./graphical/satty.nix
-    ./graphical/firefox.nix
     ./graphical/spotify.nix
-    ./graphical/ags/ags.nix
-    ./graphical/mpv.nix
     ./amd-gpu.nix
     ./misc/udev.nix
     ./misc/ntp.nix
@@ -44,7 +41,8 @@ in {
     ./misc/shell-scripts/brightness-ctrl.nix
     ./misc/default-programs.nix
     ./misc/kernel.nix
-    ./services/ollama.nix
+    ./services/llama-cpp.nix
+    ./services/dsearch.nix
     ./services/pipewire.nix
     ./services/greetd.nix
     ./services/docker.nix

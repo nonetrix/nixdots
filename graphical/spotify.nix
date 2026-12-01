@@ -1,24 +1,11 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  ...
-}: let
+{...}: let
   global = import ../global-var.nix;
-  spicePkgs = inputs.spicetify-nix.packages.${pkgs.system}.default;
 in {
-  environment.systemPackages = with pkgs; [
-    spotify
-  ];
-
-  home-manager.users.${global.username} = {...}: {
+  home-manager.users.${global.username} = {
+    # The Spicetify module (Gerg-L fork) adds the spiced Spotify package to
+    # home.packages; Stylix's spicetify target supplies the Nord/color.ini theme.
     programs.spicetify = {
       enable = true;
-      theme = spicePkgs.themes.Catppuccin;
-      colorScheme = "mocha";
-
-      enabledExtensions = with spicePkgs.extensions; [
-      ];
     };
   };
 }

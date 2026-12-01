@@ -5,10 +5,6 @@ in {
     home.file.".config/satty/config.toml".text = ''
       [general]
       copy-command = "wl-copy"
-
-      [font]
-      family = "iosevka Nerd Font"
-      style = "Bold"
     '';
   };
 }

@@ -1,113 +1,99 @@
-{...}: let
+{inputs, ...}: let
   global = import ../global-var.nix;
 in {
-  home-manager.users.${global.username} = {pkgs, ...}: {
-    programs.neovim = {
+  home-manager.users.${global.username} = {pkgs, config, ...}: {
+    programs.nixvim = {
       enable = true;
       defaultEditor = true;
+      version.enableNixpkgsReleaseCheck = false;
+      # Keep following this flake's nixpkgs, but make that explicit so Nixvim
+      # doesn't warn about its own pinned nixpkgs being overridden by `follows`.
+      nixpkgs.source = inputs.nixpkgs.outPath;
 
-      extraLuaConfig = ''
+      opts = {
+        number = true;
+        relativenumber = true;
+        autoindent = true;
+        tabstop = 4;
+        shiftwidth = 4;
+        softtabstop = 4;
+        ignorecase = true;
+        ttyfast = true;
+        termguicolors = true;
+        expandtab = true;
+        cmdheight = 0;
+      };
 
-          vim.cmd('syntax on')
+      globals.mapleader = " ";
 
-          vim.wo.number = true
-          vim.wo.relativenumber = true
+      keymaps = [
+        {
+          key = "<F2>";
+          action = ":NvimTreeToggle<CR>";
+          options.silent = true;
+        }
+      ];
 
-          vim.bo.autoindent = true
+      plugins = {
+        nvim-tree.enable = true;
+        gitsigns.enable = true;
+        comment.enable = true;
+        lualine = {
+          enable = true;
+          settings.options.disabled_filetypes.statusline = ["NvimTree"];
+        };
+        colorizer.enable = true;
+        nvim-autopairs.enable = true;
+        indent-blankline.enable = true;
+        treesitter.enable = true;
+        luasnip.enable = true;
+        cmp = {
+          enable = true;
+          settings.sources = [
+            {name = "nvim_lsp";}
+            {name = "luasnip";}
+            {name = "buffer";}
+          ];
+        };
+      };
 
-          vim.bo.tabstop = 4
+      lsp = {
+        servers = {
+          pyright.enable = true;
+          ts_ls.enable = true;
+          rust_analyzer.enable = true;
+          nil_ls.enable = true;
+          clangd.enable = true;
+        };
+      };
 
-          vim.o.ignorecase = true
+      # Custom autocmds and mappings kept from the old hand-written config.
+      extraConfigLua = ''
+        vim.cmd('syntax on')
 
-          vim.o.ttyfast = true
+        vim.api.nvim_create_autocmd("FileType", {
+          pattern = "nix",
+          callback = function()
+            vim.bo.expandtab = true
+            vim.bo.shiftwidth = 2
+            vim.bo.tabstop = 2
+            vim.bo.softtabstop = 2
+          end,
+        })
 
-          vim.o.termguicolors = true
+        vim.api.nvim_create_autocmd('TextYankPost', {
+          desc = 'Highlight when yanking (copying) text',
+          group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+          callback = function()
+            vim.highlight.on_yank()
+          end,
+        })
 
-          vim.bo.expandtab = true
-
-          vim.o.cmdheight = 0
-          vim.cmd.colorscheme "catppuccin"
-
-          require('nvim-tree').setup {
-            tab = { sync = { open = true, close = true, ignore = {} } },
-          }
-
-          require('gitsigns').setup()
-
-          require('Comment').setup()
-
-          require('lualine').setup {
-            options = {
-              theme = "catppuccin",
-              disabled_filetypes = {
-                statusline = {"NvimTree"},
-              },
-            },
-          }
-
-          require'colorizer'.setup {
-            filetypes = {
-              '*',
-            },
-          }
-
-          vim.api.nvim_create_autocmd("FileType", {
-            pattern = "nix",
-            callback = function()
-              vim.bo.expandtab = true
-              vim.bo.shiftwidth = 2
-              vim.bo.tabstop = 2
-              vim.bo.softtabstop = 2
-            end,
-          })
-
-          vim.api.nvim_create_autocmd('TextYankPost', {
-            desc = 'Highlight when yanking (copying) text',
-            group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-            callback = function()
-              vim.highlight.on_yank()
-            end,
-          })
-
-          require("nvim-autopairs").setup {}
-          require("ibl").setup {}
-
-          local function open_nvim_tree()
-            -- open the tree
-            require("nvim-tree.api").tree.open()
-          end
-
-          -- vim.api.nvim_create_autocmd("VimEnter", { callback = open_nvim_tree })
-          -- vim.api.nvim_create_autocmd("TabEnter", { callback = open_nvim_tree })
-
-          vim.api.nvim_set_keymap('n', '<F2>', ':NvimTreeToggle<CR>', { noremap = true, silent = true })
-
-          if vim.g.neovide then
-            vim.o.guifont = "iosevka Nerd Font:h12"
-            vim.g.neovide_transparency = 0.9
-          end
-
-        -- Your existing Lua configuration here
-
-        -- LSP setup
-        local lspconfig = require('lspconfig')
-        local capabilities = require('cmp_nvim_lsp').default_capabilities()
-
-        -- Setup language servers
-        lspconfig.pyright.setup{capabilities = capabilities}
-        lspconfig.tsserver.setup{capabilities = capabilities}
-        lspconfig.rust_analyzer.setup{capabilities = capabilities}
-        lspconfig.nil_ls.setup{capabilities = capabilities}
-        lspconfig.clangd.setup{capabilities = capabilities}
-
-        -- Global mappings
         vim.keymap.set('n', '<space>e', vim.diagnostic.open_float)
         vim.keymap.set('n', '[d', vim.diagnostic.goto_prev)
         vim.keymap.set('n', ']d', vim.diagnostic.goto_next)
         vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
 
-        -- Use LspAttach autocommand to only map the following keys
-        -- after the language server attaches to the current buffer
         vim.api.nvim_create_autocmd('LspAttach', {
           group = vim.api.nvim_create_augroup('UserLspConfig', {}),
           callback = function(ev)
@@ -119,70 +105,25 @@ in {
             vim.keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, opts)
             vim.keymap.set('n', '<space>wa', vim.lsp.buf.add_workspace_folder, opts)
             vim.keymap.set('n', '<space>wr', vim.lsp.buf.remove_workspace_folder, opts)
-            vim.keymap.set('n', '<space>wl', function()
-              print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-            end, opts)
             vim.keymap.set('n', '<space>D', vim.lsp.buf.type_definition, opts)
             vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, opts)
             vim.keymap.set({ 'n', 'v' }, '<space>ca', vim.lsp.buf.code_action, opts)
             vim.keymap.set('n', 'gr', vim.lsp.buf.references, opts)
             vim.keymap.set('n', '<space>f', function()
-              vim.lsp.buf.format { async = true }
+              vim.lsp.buf.format({ async = true })
             end, opts)
           end,
         })
 
-        -- Setup nvim-cmp
-        local cmp = require'cmp'
-
-        cmp.setup({
-          snippet = {
-            expand = function(args)
-              require('luasnip').lsp_expand(args.body)
-            end,
-          },
-          mapping = cmp.mapping.preset.insert({
-            ['<C-b>'] = cmp.mapping.scroll_docs(-4),
-            ['<C-f>'] = cmp.mapping.scroll_docs(4),
-            ['<C-Space>'] = cmp.mapping.complete(),
-            ['<C-e>'] = cmp.mapping.abort(),
-            ['<CR>'] = cmp.mapping.confirm({ select = true }),
-          }),
-          sources = cmp.config.sources({
-            { name = 'nvim_lsp' },
-            { name = 'luasnip' },
-          }, {
-            { name = 'buffer' },
-          })
-        })
+        if vim.g.neovide then
+          vim.g.neovide_transparency = ${toString config.stylix.opacity.applications}
+        end
       '';
-
-      plugins = with pkgs.vimPlugins; [
-        gitsigns-nvim
-        nvim-lspconfig
-        nvim-cmp
-        cmp-nvim-lsp
-        cmp-buffer
-        cmp-path
-        cmp-cmdline
-        luasnip
-        cmp_luasnip
-        catppuccin-nvim
-        nvim-tree-lua
-        nvim-web-devicons
-        barbar-nvim
-        lualine-nvim
-        nvim-colorizer-lua
-        nvim-autopairs
-        comment-nvim
-        indent-blankline-nvim
-        nvim-treesitter.withAllGrammars
-      ];
     };
 
     home.packages = with pkgs; [
       pyright
-      nodePackages.typescript-language-server
+      typescript-language-server
       rust-analyzer
       nil
       cargo
