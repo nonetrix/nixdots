@@ -32,6 +32,11 @@
       url = "github:shezdy/hyprsplit";
       inputs.hyprland.follows = "hyprland";
     };
+    # Cursor tilt/stretch effects and shake to find for Hyprland.
+    hypr-dynamic-cursors = {
+      url = "github:VirtCode/hypr-dynamic-cursors";
+      inputs.hyprland.follows = "hyprland";
+    };
     # Dux Modular Shell: bar, launcher, notifications, and lock screen.
     dms = {
       url = "github:duxlabs-dev/dux-shell";

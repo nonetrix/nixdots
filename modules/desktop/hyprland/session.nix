@@ -34,6 +34,10 @@
 
       settings = {};
 
+      plugins = [
+        inputs.hypr-dynamic-cursors.packages.${pkgs.stdenv.hostPlatform.system}.hypr-dynamic-cursors
+      ];
+
       # Home Manager adds the Hypr config directory to package.path and
       # requires each of these files from the generated hyprland.lua.
       extraLuaFiles = {
