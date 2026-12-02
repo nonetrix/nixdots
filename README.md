@@ -1,82 +1,191 @@
 # nixdots
 
-Personal NixOS configuration for a single AMD desktop. It is built as a flake
-and tracks `nixos-unstable`.
+![nixdots on Hyprland](./img/screenshot.png)
+
+NixOS configuration for one AMD desktop, built from [den](https://github.com/denful/den)
+aspects. It tracks `nixos-unstable` and uses Home Manager for user packages and
+dotfiles.
 
 ## Stack
 
 | Area | Choice |
 | --- | --- |
-| System | NixOS, `nixos-unstable`, systemd-boot |
-| Desktop | Hyprland with Lua configuration |
-| Shell / bar | Dux Modular Shell (DMS), enabled via Home Manager |
-| Login / lock | Dux Greeter (greetd) + DMS lock screen |
+| Desktop | Hyprland, using its Lua config |
+| Shell and bar | Dux Modular Shell |
+| Login and lock | Dux Greeter and the DMS lock screen |
 | Terminal | Ghostty |
-| Editors | NixVim, Zed |
-| Browser | Helium (from NUR: `nur.repos.bandithedoge.helium-bin`) |
-| Image viewer | imv |
-| Theming | Stylix with the base16 **nord** scheme |
-| Local LLM | llama.cpp router serving Ternary Bonsai 2.5 27B Q2_0 |
+| Editors | NixVim and Zed |
+| Browser | Helium from NUR |
+| Theming | Stylix with the Nord base16 palette |
 | Audio | PipeWire |
-| Boot loader | systemd-boot with EFI |
-
-Theming is centralized in [`theming.nix`](./theming.nix). Applications that
-previously carried their own Catppuccin themes now derive their colors from
-Stylix. DMS's wallpaper-based dynamic theming is disabled so it doesn't
-conflict with Stylix; instead, Stylix's `dank-material-shell` target supplies
-DMS's theme, fonts and opacities declaratively.
+| Development | Node.js, Bun, Deno, Python, Rust, Go, C/C++ toolchains |
+| Creative | Krita, Blender, GIMP, Inkscape, Kdenlive, OBS Studio, Audacity |
+| Gaming | Steam, Heroic, Prism Launcher, gamescope, MangoHud |
+| Local models | llama.cpp router on ROCm |
+| Boot | systemd-boot |
 
 ## Requirements
 
 - NixOS with flakes enabled.
-- An AMD GPU with ROCm (the llama.cpp router is built with ROCm support).
-- The disk layout described in [`hardware-configuration.nix`](./hardware-configuration.nix):
-  a btrfs-on-NVMe drive with `home` and `nix` subvolumes and a separate EFI
-  partition. If your disks differ, regenerate that file with
-  `nixos-generate-config` before building.
-- The username is defined in [`global-var.nix`](./global-var.nix) (`noah`).
+- An AMD RX 6800 or another ROCm-capable GPU.
+- The btrfs layout in `hosts/desktop/hardware-configuration.nix`: a single
+  NVMe disk with `home` and `nix` subvolumes plus a separate EFI partition.
+  Regenerate that file on any other machine.
+- The user `noah`, declared in `modules/hosts.nix` and defined by the
+  `define-user`, `primary-user`, and `user-shell` batteries in
+  `modules/noah.nix`. Change those and the extra groups in
+  `hosts/desktop/default.nix` if you use another name.
 
-## Usage
+## Install
 
 ```sh
 git clone https://github.com/nonetrix/nixdots.git
 cd nixdots
 
-./rebuild.sh          # build only
-./rebuild.sh switch   # build and activate (asks for root)
+nixos-generate-config --show-hardware-config > hosts/desktop/hardware-configuration.nix
+./manage.sh build
+sudo ./manage.sh switch
 ```
 
-`rebuild.sh` also supports `boot`, `update` (refresh `flake.lock` then build),
-and `check`. Run `./rebuild.sh help` for the full list.
+Do not reuse the checked-in hardware file on a different disk. Its UUIDs point
+at the machine it came from.
 
-Equivalent manual commands:
+## Rebuild
+
+`manage.sh` runs `nixos-rebuild` against `.#desktop`.
 
 ```sh
-nixos-rebuild build --flake .#nixos
-sudo nixos-rebuild switch --flake .#nixos
+./manage.sh          # build only
+./manage.sh switch   # build and activate
+./manage.sh boot     # make the next boot use the new generation
+./manage.sh update   # update flake.lock, then build
+./manage.sh check    # nix flake check
+./manage.sh clean    # remove old generations and free store space
 ```
-
-`system.stateVersion` and `home.stateVersion` are set to `26.11`, matching the
-Home Manager release. Nixpkgs still tracks `nixos-unstable`, so NixVim's
-release check is disabled explicitly; don't bump the state versions further
-without migrating the versioned Home Manager defaults first.
 
 ## Layout
 
-- `flake.nix` / `flake.lock` — inputs and the `nixosConfigurations.nixos` host.
-- `configuration.nix` — module list and system-wide settings.
-- `theming.nix` — Stylix configuration and shared theme values.
-- `hardware-configuration.nix` — disk UUIDs and filesystems.
-- `graphical/` — desktop, applications, Hyprland, DMS shell config.
-- `terminal/` — shell, editor, CLI tools.
-- `services/` — system services, including Dux Greeter and the llama.cpp router.
-- `misc/` — default applications and small shell-script packages.
-- `language-support/` — input methods.
-- `rebuild.sh` — build/switch helper.
-- `clean.sh` — garbage collection helper.
+```text
+flake.nix                  inputs and flake outputs
+flake.lock                 pinned input revisions
+manage.sh                  nixos-rebuild wrapper for .#desktop
+img/                       screenshots used in the documentation
+hosts/desktop/
+  default.nix              the host aspect: settings and feature groups
+  hardware-configuration.nix disk layout for this machine
+modules/
+  den.nix                  den flake module
+  hosts.nix                host and user declarations
+  defaults.nix             state versions and global defaults
+  noah.nix                 user aspect and Home Manager modules
+  features.nix             optional feature groups chosen by each host
+  development.nix          compilers, interpreters, and package managers
+  core/
+    gpu-amd.nix            ROCm support for the RX 6800
+    kernel.nix             latest kernel and the DDC/CI backlight module
+    udev.nix               udev rules (OpenRGB)
+    sshd.nix               the SSH daemon
+    podman.nix             rootless containers
+    flatpak.nix            Flatpak
+    keyring.nix            GNOME keyring, used by apps that expect one
+    bluetooth.nix          Bluetooth stack
+    ntp.nix                time synchronisation
+    stevenblack.nix        ad-blocking hosts file
+  desktop/
+    hyprland/
+      default.nix          what the Hyprland aspect includes
+      session.nix          the compositor, uwsm, and the Lua file list
+      idle.nix             hypridle: lock screen timing
+      general.lua          gaps, decoration, input
+      monitors.lua         monitor names and positions
+      rules.lua            window rules
+      bindings.lua         key bindings
+      workspaces.lua       workspace behaviour
+      autostart.lua        startup commands and the login sound
+    dms/
+      default.nix          what the DMS aspect includes
+      shell.nix            the shell: bar, launcher, plugins, and settings
+      bar.nix              bar layout
+      system.nix           plugin dependencies, pVPN, and ydotool
+      greeter.nix          the Dux Greeter login screen
+    theming/
+      default.nix          what the theming aspect includes
+      stylix.nix           palette, fonts, icons, cursor, opacity
+      qt.nix               qt6ct and the Breeze style
+      omarchy.nix          Omarchy theme files for Folio and friends
+    apps/
+      default.nix          what the applications aspect includes
+      default-programs.nix   default handlers for common file types
+      browsers.nix         Helium, Tor Browser, Ladybird
+      creative.nix         Krita, Blender, GIMP, Inkscape, Kdenlive, OBS, Audacity
+      gaming.nix           Steam, Heroic, Prism Launcher, gamescope, MangoHud
+      media.nix            image, PDF, video, audio, and torrent clients
+      tools.nix            utilities, editors, and screenshot tools
+      spotify.nix          Spicetify-patched Spotify
+      virt-manager.nix     virtual machines
+    fcitx.nix              input method (Mozc)
+    folio.nix              Folio document viewer
+    xdg-portal.nix         desktop portals
+    assets/start.wav       login sound
+  shell/
+    zsh.nix                shell, aliases, and environment variables
+    nvim.nix               NixVim
+    ghostty.nix            terminal
+    yazi.nix               file manager
+    btop.nix               system monitor
+    packages.nix           CLI packages for the user profile
+  services/
+    llama-cpp.nix          local models on ROCm
+    dsearch.nix            indexed file search for the launcher
+    pipewire.nix           audio and its low-latency configuration
+    mpris-proxy.nix        routes Bluetooth media keys to MPRIS
+  scripts/
+    default.nix            packages the scripts below
+    tedit.sh               $EDITOR wrapper with a sudo fallback
+    brightness-ctrl.sh     DDC/CI brightness for the external displays
+    extract.sh             unpacks archives by extension
+    sha256-from-url.sh     prints the hash of a downloaded file
+```
 
-The `result` symlink and `result-*` outputs are ignored by Git.
+Each file under `modules/` defines one or more den aspects, and `import-tree`
+loads them automatically. Inside a folder, `default.nix` only lists what that
+aspect includes; the other files hold the settings themselves. System settings
+live in the `nixos` class and user settings in the `homeManager` class, so
+neither mixes with the other.
+
+## Notes
+
+`system.stateVersion` and `home.stateVersion` are both `26.11`, the current
+release. Nixpkgs still follows `nixos-unstable`, so the Home Manager release
+check is disabled. Keep the state versions when updating; they mark the
+version a configuration was first installed with, not the version it runs.
+
+The firewall is enabled and only allows SSH on port 22. SSH accepts keys only
+and rejects password and root logins. Add trusted keys to
+`~noah/.ssh/authorized_keys` before relying on it.
+
+`hosts/desktop/default.nix` owns this machine's settings and the feature groups
+it includes; `hosts/desktop/hardware-configuration.nix` is its disk layout. The
+monitor names and positions in `modules/desktop/hyprland/monitors.lua` still
+assume this desktop's displays, so move those into a host-specific aspect when
+adding a second machine.
+
+## Adding a machine
+
+Create `hosts/<name>/` with a regenerated hardware file and an aspect named
+after the host. Include the groups from `modules/features.nix` that the machine
+needs, then declare it in `modules/hosts.nix`:
+
+```nix
+den.hosts.x86_64-linux.laptop.users.noah = {};
+```
+
+A weak laptop can include `base`, `graphical`, and `shell` while leaving out
+`ai`, `applications`, `creative`, `development`, `gaming`, `search`,
+`containers`, and `remote`. The user aspect uses
+`den.batteries.host-aspects`, so the host's group list also controls the Home
+Manager packages for that machine.
 
 ## License
 
-See [`License`](./License).
+See [License](./License).

@@ -1,151 +1,126 @@
-# flake.nix
 {
+  description = "NixOS configuration for an AMD desktop";
+
   inputs = {
-    # TODO: Try to move to stable version someday if packages not being packaged are not issue in future
-    # Main package repo unstable verrsion
+    # --- Configuration frameworks ---
+
+    # Builds hosts, users, and aspects from the module tree.
+    den.url = "github:denful/den";
+    # Recursively imports every .nix file under modules/.
+    import-tree.url = "github:denful/import-tree";
+
+    # --- Package sources ---
+
+    # Package set. This configuration tracks nixos-unstable.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
-    nix-gaming.url = "github:fufexan/nix-gaming";
-
-    # Allows for changing user configs
+    # User packages and dotfiles.
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Community packages absent from nixpkgs. Supplies Helium and the pvpn module.
+    nur.url = "github:nix-community/NUR";
+    # Provides the low-latency PipeWire module.
+    nix-gaming.url = "github:fufexan/nix-gaming";
 
-    # A Wayland compositor and its Lua workspace-splitting library
+    # --- Desktop session and shell ---
+
+    # Wayland compositor, built from git with submodules.
     hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
+    # Lua workspace and split management for Hyprland.
     hyprsplit = {
       url = "github:shezdy/hyprsplit";
       inputs.hyprland.follows = "hyprland";
     };
+    # Dux Modular Shell: bar, launcher, notifications, and lock screen.
+    dms = {
+      url = "github:duxlabs-dev/dux-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Quick Capture and kaomoji picker plugins for DMS.
+    dms-plugins = {
+      url = "github:hthienloc/dms-plugins";
+      flake = false;
+    };
+    # Emoji and unicode launcher plugin for DMS.
+    dms-emoji-launcher = {
+      url = "github:devnullvoid/dms-emoji-launcher";
+      flake = false;
+    };
+    # Proton VPN panel for DMS.
+    dms-proton-vpn = {
+      url = "github:JDKamalakar/DMS-Proton_VPN";
+      flake = false;
+    };
+    # Calculator launcher plugin for DMS.
+    dms-calculator = {
+      url = "github:rochacbruno/DankCalculator";
+      flake = false;
+    };
+    # Launcher plugins for GIF search.
+    dux-plugins = {
+      url = "github:duxlabs-dev/dux-plugins";
+      flake = false;
+    };
+    # DMS plugin collection. Provides the virtual keyboard.
+    sitolam-plugins = {
+      url = "github:sitolam/dux-plugins";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Graphical greetd login screen that matches DMS.
+    dux-greeter = {
+      url = "github:duxlabs-dev/dux-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    # Extra packages not in Nixpkgs
-    nur.url = "github:nix-community/NUR";
+    # --- Theming ---
 
-    # Spotify customization. Stylix's spicetify target is built for this fork.
+    # Applies the Nord base16 palette across the desktop.
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # Themes and patches the Spotify client.
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Host file for blocking ad websites among other things
-    hosts.url = "github:StevenBlack/hosts";
+    # --- Applications and services ---
 
-    # Theming, editor and browser
-    stylix = {
-      url = "github:nix-community/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Declarative Neovim configuration.
     nixvim = {
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # llama.cpp (mainline). services/llama-cpp.nix consumes this.
+    # llama.cpp with ROCm for the local model router.
     llama-cpp = {
       url = "github:ggml-org/llama.cpp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Indexed file search for the launcher.
     dsearch = {
       url = "github:duxlabs-dev/dux-search";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Desktop shell (Dux Modular Shell). Master is the unstable/development
-    # branch (docs call it the "-git" version); following our nixpkgs avoids
-    # pulling in a second copy.
-    dms = {
-      url = "github:duxlabs-dev/dux-shell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # DMS plugin collection (Quick Capture); source only, no flake outputs.
-    dms-plugins = {
-      url = "github:hthienloc/dms-plugins";
-      flake = false;
-    };
-    # Proton VPN DMS plugin (pVPN CLI backend comes from NUR).
-    dms-proton-vpn = {
-      url = "github:JDKamalakar/DMS-Proton_VPN";
-      flake = false;
-    };
-    # Launcher plugins: GIF search, emoji/unicode picker.
-    dux-plugins = {
-      url = "github:duxlabs-dev/dux-plugins";
-      flake = false;
-    };
-    # sitolam's DMS plugins (virtualKeyboard etc.), packaged as source trees.
-    sitolam-plugins = {
-      url = "github:sitolam/dux-plugins";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    dms-emoji-launcher = {
-      url = "github:devnullvoid/dms-emoji-launcher";
-      flake = false;
-    };
-    # Ported kanji lookup plugin (user-tested).
-    # NOTE: while testing locally, graphical/dms.nix overrides this input with
-    # a local path; the input stays declared so flake.lock is not rewritten.
+    # StevenBlack ad-blocking hosts file.
+    hosts.url = "github:StevenBlack/hosts";
+    # Kanji lookup and OCR plugin for DMS.
     kanji-lookup-dms = {
       url = "github:nonetrix/kanji-lookup-dms";
       flake = false;
     };
-    # Login screen matching DMS (NixOS-only module, needs greetd at system level).
-    dux-greeter = {
-      url = "github:duxlabs-dev/dux-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = {
-    nixpkgs,
-    home-manager,
-    nur,
-    spicetify-nix,
-    nix-gaming,
-    hosts,
-    ...
-  } @ inputs: {
-    nixosConfigurations = {
-      nixos = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-        };
-        system = "x86_64-linux";
-        modules = [
-          ./configuration.nix
-          ./theming.nix
-          inputs.dux-greeter.nixosModules.default
-          inputs.nur.repos.claymorwan.nixosModules.pvpn
-          # Allows for home manager to be used
-          home-manager.nixosModules.home-manager
-          inputs.stylix.nixosModules.stylix
-          # TODO: Too dumb to figure out why this can't be seperated into it's own file, whatever...
-          hosts.nixosModule
-          {
-            networking.stevenBlackHosts = {
-              enable = true;
-              blockFakenews = false;
-              blockGambling = true;
-              blockPorn = false; # This is bit revealing isn't it..?
-              blockSocial = false;
-            };
-          }
-          {
-            # With useGlobalPkgs enabled, overlays have to be declared at the
-            # NixOS level. Helium comes from NUR (no separate flake needed).
-            nixpkgs.overlays = [nur.overlays.default];
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              sharedModules = [
-                inputs.spicetify-nix.homeManagerModules.default
-                inputs.nixvim.homeModules.nixvim
-                inputs.dsearch.homeModules.default
-                inputs.dms.homeModules.dank-material-shell
-              ];
-            };
-          }
-        ];
-      };
+  outputs = inputs: let
+    flake =
+      (inputs.nixpkgs.lib.evalModules {
+        modules = [(inputs.import-tree ./modules)];
+        specialArgs = {inherit inputs;};
+      }).config.flake;
+  in
+    flake
+    // {
+      formatter.x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.alejandra;
     };
-  };
 }
