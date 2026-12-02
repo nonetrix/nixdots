@@ -10,15 +10,15 @@ dotfiles.
 
 | Area | Choice |
 | --- | --- |
-| Desktop | Hyprland, using its Lua config |
+| Desktop | Hyprland |
 | Shell and bar | Dux Modular Shell |
 | Login and lock | Dux Greeter and the DMS lock screen |
 | Terminal | Ghostty |
-| Editors | NixVim and Zed |
-| Browser | Helium from NUR |
+| Editors | Neovim and Zed |
+| Browser | Helium |
 | Theming | Stylix with the Nord base16 palette |
 | Audio | PipeWire |
-| Development | Node.js, Bun, Deno, Python, Rust, Go, C/C++ toolchains |
+| Development | Node.js, Bun, Python, Rust, Go, C/C++ toolchains |
 | Creative | Krita, Blender, GIMP, Inkscape, Kdenlive, OBS Studio, Audacity |
 | Gaming | Steam, Heroic, Prism Launcher, gamescope, MangoHud |
 | Local models | llama.cpp router on ROCm |
@@ -27,7 +27,7 @@ dotfiles.
 ## Requirements
 
 - NixOS with flakes enabled.
-- An AMD RX 6800 or another ROCm-capable GPU.
+- An AMD RX 6800 or another ROCm-capable GPU. Remove that on NVIDIA or Intel systems.
 - The btrfs layout in `hosts/desktop/hardware-configuration.nix`: a single
   NVMe disk with `home` and `nix` subvolumes plus a separate EFI partition.
   Regenerate that file on any other machine.
@@ -42,12 +42,12 @@ dotfiles.
 git clone https://github.com/nonetrix/nixdots.git
 cd nixdots
 
-nixos-generate-config --show-hardware-config > hosts/desktop/hardware-configuration.nix
+sudo nixos-generate-config --show-hardware-config > hosts/desktop/hardware-configuration.nix
 ./manage.sh build
 sudo ./manage.sh switch
 ```
 
-Do not reuse the checked-in hardware file on a different disk. Its UUIDs point
+Do not reuse the checked-in hardware file on a different disk, this can lead to a broken system. Its UUIDs point
 at the machine it came from.
 
 ## Rebuild
@@ -180,11 +180,8 @@ needs, then declare it in `modules/hosts.nix`:
 den.hosts.x86_64-linux.laptop.users.noah = {};
 ```
 
-A weak laptop can include `base`, `graphical`, and `shell` while leaving out
-`ai`, `applications`, `creative`, `development`, `gaming`, `search`,
-`containers`, and `remote`. The user aspect uses
-`den.batteries.host-aspects`, so the host's group list also controls the Home
-Manager packages for that machine.
+Aspects let you pick and choose what you want,
+weak laptop for example can exclude the `AI` aspect.
 
 ## License
 
