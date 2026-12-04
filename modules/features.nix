@@ -56,8 +56,9 @@
     packages
   ];
 
-  # Local models. Skip this group on machines that cannot run them.
-  den.aspects.ai.includes = [den.aspects.llamaCpp];
+  # Local models: llama.cpp behind the router, and the Strata Terminal for
+  # one-command setups. Skip this group on machines that cannot run them.
+  den.aspects.ai.includes = [den.aspects.llamaCpp den.aspects.strata];
 
   # Indexed file search for the launcher.
   den.aspects.search.includes = [den.aspects.dsearch];

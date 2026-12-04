@@ -21,7 +21,7 @@ dotfiles.
 | Development | Node.js, Bun, Python, Rust, Go, C/C++ toolchains |
 | Creative | Krita, Blender, GIMP, Inkscape, Kdenlive, OBS Studio, Audacity |
 | Gaming | Steam, Heroic, Prism Launcher, gamescope, MangoHud |
-| Local models | llama.cpp router on ROCm |
+| Local models | llama.cpp router and the Strata Terminal, both on ROCm |
 | Boot | systemd-boot |
 
 ## Requirements
@@ -136,6 +136,7 @@ modules/
     packages.nix           CLI packages for the user profile
   services/
     llama-cpp.nix          local models on ROCm
+    strata.nix             Strata Terminal, in an FHS environment
     dsearch.nix            indexed file search for the launcher
     pipewire.nix           audio and its low-latency configuration
     mpris-proxy.nix        routes Bluetooth media keys to MPRIS
@@ -163,6 +164,13 @@ version a configuration was first installed with, not the version it runs.
 The firewall is enabled and only allows SSH on port 22. SSH accepts keys only
 and rejects password and root logins. Add trusted keys to
 `~noah/.ssh/authorized_keys` before relying on it.
+
+`strata` is the Strata Terminal. Its released engine and its bundled Python
+expect a `/lib64` loader, so `modules/services/strata.nix` runs it in an FHS
+environment. The engine carries its own ROCm runtime and needs only the amdgpu
+driver, unlike llama.cpp, which uses the system ROCm packages. Bump the release
+and hash in that file to update it, not `strata update`. `llama-server` holds
+port 8080, so pass `--port 8081` to `strata launch` while both are in use.
 
 `hosts/desktop/default.nix` owns this machine's settings and the feature groups
 it includes; `hosts/desktop/hardware-configuration.nix` is its disk layout. The
