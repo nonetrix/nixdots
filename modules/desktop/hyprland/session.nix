@@ -10,6 +10,9 @@
       # uwsm owns the session units, environment, and XDG autostart.
       withUWSM = true;
     };
+
+    # Leave the power button to the compositor
+    services.logind.settings.Login.HandlePowerKey = "ignore";
   };
 
   den.aspects.hyprlandSession.homeManager = {pkgs, ...}: let

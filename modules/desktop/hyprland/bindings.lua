@@ -44,6 +44,8 @@ hl.bind(mod .. " + t", hl.dsp.window.float({action = "toggle"}))
 hl.bind(mod .. " + f", hl.dsp.window.fullscreen({action = "toggle"}))
 hl.bind(mod .. " + c", hl.dsp.window.close())
 hl.bind(mod .. " + q", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
+-- Requires services.logind.settings.Login.HandlePowerKey = "ignore"; to be set
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("dms ipc call powermenu toggle"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("helium"))
 hl.bind(mod .. " + y", hl.dsp.exec_cmd(terminal .. " -e yazi"))
 hl.bind("Alt_L + F4", hl.dsp.exec_cmd("hyprctl kill"))
