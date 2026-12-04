@@ -103,10 +103,9 @@
       url = "github:ggml-org/llama.cpp";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Strata release manifest. Names the newest Terminal archive and its hash;
-    # `nix flake update strata` moves the pin, flake.lock holds it.
+    # Strata Terminal sources; flake.lock pins the revision.
     strata = {
-      url = "https://github.com/Niko1221/Strata/releases/latest/download/install-manifest.txt";
+      url = "github:Niko1221/Strata";
       flake = false;
     };
     # Indexed file search for the launcher.

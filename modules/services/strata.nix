@@ -1,47 +1,46 @@
 {
   den,
   inputs,
-  lib,
   ...
 }: {
   den.aspects.strata.homeManager = {pkgs, ...}: let
-    # install-manifest.txt is the one release asset without a version in its
-    # name, so it is the flake input and it names the newest Terminal archive.
-    manifest = lib.splitString "\n" (builtins.readFile inputs.strata);
-    line = lib.head (builtins.filter (l: lib.hasPrefix "linux-x86_64 " l) manifest);
-    fields = builtins.filter (f: f != "") (lib.splitString " " line);
-    asset = builtins.elemAt fields 2;
-    sha256 = builtins.elemAt fields 3;
+    # `serve` and `bench` need these; every other command is standard library.
+    python = pkgs.python312.withPackages (ps:
+      with ps; [
+        jinja2
+        numpy
+        pillow
+        psutil
+        pyyaml
+        regex
+        requests
+        tqdm
+        truststore
+        zstandard
+      ]);
 
     terminal = pkgs.stdenvNoCC.mkDerivation {
-      pname = "strata-terminal";
-      version = builtins.elemAt fields 1;
-
-      src = pkgs.fetchurl {
-        url = "https://github.com/Niko1221/Strata/releases/latest/download/${asset}";
-        hash = builtins.convertHash {
-          hash = sha256;
-          hashAlgo = "sha256";
-          toHashFormat = "sri";
-        };
-      };
-
-      # The archive already holds a relocatable interpreter and has no
-      # top-level folder of its own.
-      unpackPhase = ''
-        tar -xzf "$src"
-      '';
+      name = "strata-terminal";
+      src = inputs.strata;
 
       dontConfigure = true;
       dontBuild = true;
+
+      nativeBuildInputs = [pkgs.makeWrapper];
+
+      # strata.py imports strata_cli and strata_control from its own directory,
+      # and finds data/, serve/ and tools/ beside it the same way.
       installPhase = ''
-        mkdir -p $out
-        cp -a . $out
+        mkdir -p $out/share/strata $out/bin
+        cp -a terminal/. $out/share/strata/
+        makeWrapper ${python}/bin/python3 $out/bin/strata \
+          --add-flags $out/share/strata/strata.py \
+          --set PYTHONNOUSERSITE 1
       '';
     };
 
-    # The Terminal and the engine it downloads want a /lib64 loader, and the
-    # engine only arrives at run time, so it cannot be patched on the way in.
+    # The engine it downloads wants a /lib64 loader and only arrives at run
+    # time, so it cannot be patched on the way in.
     strata = pkgs.buildFHSEnv {
       name = "strata";
 
