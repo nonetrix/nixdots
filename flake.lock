@@ -1281,6 +1281,7 @@
         "nur": "nur",
         "sitolam-plugins": "sitolam-plugins",
         "spicetify-nix": "spicetify-nix",
+        "strata": "strata",
         "stylix": "stylix"
       }
     },
@@ -1323,6 +1324,18 @@
         "owner": "Gerg-L",
         "repo": "spicetify-nix",
         "type": "github"
+      }
+    },
+    "strata": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-NuwJMpIn6SSw+55y0DUdhrxkIzC/UHmcoT/GLtmqd+s=",
+        "type": "file",
+        "url": "https://github.com/Niko1221/Strata/releases/latest/download/install-manifest.txt"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/Niko1221/Strata/releases/latest/download/install-manifest.txt"
       }
     },
     "stylix": {
