@@ -165,13 +165,6 @@ The firewall is enabled and only allows SSH on port 22. SSH accepts keys only
 and rejects password and root logins. Add trusted keys to
 `~noah/.ssh/authorized_keys` before relying on it.
 
-`strata` is the Strata Terminal. Its released engine and its bundled Python
-expect a `/lib64` loader, so `modules/services/strata.nix` runs it in an FHS
-environment. The engine carries its own ROCm runtime and needs only the amdgpu
-driver, unlike llama.cpp, which uses the system ROCm packages. Bump the release
-and hash in that file to update it, not `strata update`. `llama-server` holds
-port 8080, so pass `--port 8081` to `strata launch` while both are in use.
-
 `hosts/desktop/default.nix` owns this machine's settings and the feature groups
 it includes; `hosts/desktop/hardware-configuration.nix` is its disk layout. The
 monitor names and positions in `modules/desktop/hyprland/monitors.lua` still

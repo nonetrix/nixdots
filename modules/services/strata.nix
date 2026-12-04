@@ -1,56 +1,46 @@
 {den, ...}: {
   den.aspects.strata.homeManager = {pkgs, ...}: let
-    # Strata publishes the Terminal as an archive that carries its own Python
-    # and packages, so the release is pinned here rather than in the flake.
-    # Bump both numbers and the hash together; `sha256-from-url` prints a new
-    # hash from the release URL.
-    release = "0.2.26";
-    control = "0.1.74";
-
-    terminal = pkgs.stdenvNoCC.mkDerivation {
-      pname = "strata-terminal";
-      version = control;
-
-      src = pkgs.fetchurl {
-        url = "https://github.com/Niko1221/Strata/releases/download/v${release}/strata-control-${control}-linux-x86_64.tar.gz";
-        hash = "sha256-TMq2VPH7G9QzieKZ/isAc9s+FPO+IKorbRLaPTnZx1I=";
-      };
-
-      # The archive already holds a relocatable interpreter, so there is
-      # nothing to build or patch; keep the tree exactly as released. It has
-      # no top-level folder of its own, which the default unpacker rejects.
-      unpackPhase = ''
-        tar -xzf "$src"
-      '';
-
-      dontConfigure = true;
-      dontBuild = true;
-      installPhase = ''
-        mkdir -p $out
-        cp -a . $out
-      '';
-    };
-
-    # The Terminal and the engine it downloads are ordinary Linux builds: they
-    # want a /lib64 loader, and the engine arrives only after this package is
-    # built, so it cannot be patched here. An FHS environment gives them that
-    # layout, and it binds /dev unchanged, so the card stays reachable.
+    # No Nix package exists and every release asset is named after its version,
+    # so the newest release is installed on first run and from then on kept
+    # current by `strata update`.
     strata = pkgs.buildFHSEnv {
       name = "strata";
 
       targetPkgs = pkgs':
         with pkgs'; [
-          # The engine links these from the system and bundles its own ROCm
-          # runtime, which is why no ROCm package is needed to run it.
+          # The engine links these from the system; its ROCm runtime is bundled.
           gcc-unwrapped.lib
           zlib
           libxcb
           libXau
-          # Names the card in `strata launch --plan` and in the feed it picks.
+          # The installer names the card with lspci and fetches with curl.
           pciutils
+          curl
+          cacert
+          gnutar
+          coreutils
         ];
 
-      runScript = "${terminal}/bin/strata";
+      # The Terminal and the engine it downloads want a /lib64 loader, and the
+      # engine only arrives at run time, so it cannot be patched on the way in.
+      runScript = pkgs.writeShellScript "strata" ''
+        set -eu
+
+        data="''${XDG_DATA_HOME:-$HOME/.local/share}/strata"
+        terminal="$data/terminal/current/bin/strata"
+
+        if [ ! -x "$terminal" ]; then
+          echo "strata: installing the newest release under $data" >&2
+          ${pkgs.curl}/bin/curl -fsSL \
+            https://github.com/Niko1221/Strata/releases/latest/download/install.sh \
+            | SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt \
+              STRATA_DATA_DIR="$data" \
+              STRATA_BIN_DIR="$data/bin" \
+              ${pkgs.bash}/bin/bash || exit 1
+        fi
+
+        exec "$terminal" "$@"
+      '';
     };
   in {
     home.packages = [strata];

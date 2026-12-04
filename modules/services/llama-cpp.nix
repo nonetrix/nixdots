@@ -76,7 +76,7 @@
       wantedBy = ["multi-user.target"];
       serviceConfig = {
         Type = "simple";
-        ExecStart = "${llamaPackage}/bin/llama-server --host 127.0.0.1 --port 8080 --models-preset ${presets} --models-max 2 --sleep-idle-seconds 300";
+        ExecStart = "${llamaPackage}/bin/llama-server --host 127.0.0.1 --port 8081 --models-preset ${presets} --models-max 2 --sleep-idle-seconds 300";
         Restart = "on-failure";
         RestartSec = 5;
         User = config.users.users.noah.name;
