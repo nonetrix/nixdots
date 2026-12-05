@@ -75,6 +75,10 @@
         settings = {
           auto-optimise-store = true;
           experimental-features = ["nix-command" "flakes"];
+          # Binary cache of the CachyOS EAC kernel. Without it Nix would have to
+          # compile the kernel locally.
+          substituters = ["https://cache.lantian.pub/lantian"];
+          trusted-public-keys = ["lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="];
         };
 
         gc = {

@@ -22,6 +22,7 @@ dotfiles.
 | Creative | Krita, Blender, GIMP, Inkscape, Kdenlive, OBS Studio, Audacity |
 | Gaming | Steam, Heroic, Prism Launcher, gamescope, MangoHud |
 | Local models | llama.cpp router and the Strata Terminal, both on ROCm |
+| Kernel | CachyOS EAC kernel, signed for Easy Anti-Cheat |
 | Boot | systemd-boot |
 
 ## Requirements
@@ -82,7 +83,7 @@ modules/
   development.nix          compilers, interpreters, and package managers
   core/
     gpu-amd.nix            ROCm support for the RX 6800
-    kernel.nix             latest kernel and the DDC/CI backlight module
+    kernel.nix             signed CachyOS EAC kernel
     udev.nix               udev rules (OpenRGB)
     sshd.nix               the SSH daemon
     podman.nix             rootless containers
@@ -160,6 +161,31 @@ neither mixes with the other.
 release. Nixpkgs still follows `nixos-unstable`, so the Home Manager release
 check is disabled. Keep the state versions when updating; they mark the
 version a configuration was first installed with, not the version it runs.
+
+`modules/core/kernel.nix` enables `cachyos-eac` from
+[`nix-cachyos-kernel`](https://github.com/xddxdd/nix-cachyos-kernel), a
+CachyOS-patched kernel signed for Easy Anti-Cheat. That module owns
+`boot.kernelPackages`, replaces the running `systemd` with the signed
+systemd-boot build, and appends `lockdown=integrity`, `module.sig_enforce=1`,
+the `lsm=` list, and the kexec sysctl. It only accepts its own signed
+out-of-tree modules, so `ddcci_backlight` is no longer loaded and the
+`brightness-ctrl` script keeps using plain DDC/CI through `i2c-dev`.
+
+The kernel comes from the input's `release` branch, which its Hydra builds push
+to the `cache.lantian.pub` substituter configured in
+`hosts/desktop/default.nix`. Those settings only apply to the system that
+contains them, so the first switch has to pass the cache on the command line,
+otherwise Nix compiles the kernel locally:
+
+```sh
+sudo nixos-rebuild switch --flake .#desktop \
+  --option substituters https://cache.lantian.pub/lantian \
+  --option trusted-public-keys "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+```
+
+After that `./manage.sh` uses the configured substituter on its own. The kernel
+is signed for Secure Boot; this machine's firmware has Secure Boot disabled, so
+it boots the signed image unverified.
 
 The firewall is enabled and only allows SSH on port 22. SSH accepts keys only
 and rejects password and root logins. Add trusted keys to

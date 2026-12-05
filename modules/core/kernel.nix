@@ -1,13 +1,20 @@
-{den, ...}: {
-  den.aspects.kernel.nixos = {
-    pkgs,
-    config,
-    ...
-  }: {
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+{
+  den,
+  inputs,
+  ...
+}: {
+  den.aspects.kernel.nixos = _: {
+    imports = [inputs.nix-cachyos-kernel.nixosModules.cachyos-eac];
 
-    # ddcci_backlight lets brightness-ctrl drive external monitors over DDC/CI.
-    boot.extraModulePackages = [config.boot.kernelPackages.ddcci-driver];
-    boot.kernelModules = ["i2c-dev" "ddcci_backlight"];
+    # cachyos-eac takes the kernel, systemd, and ZFS from pkgs.cachyosKernels.
+    nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.pinned];
+
+    # Signed CachyOS kernel for Easy Anti-Cheat. The module sets
+    # boot.kernelPackages to linux-cachyos-eac, swaps in the signed systemd,
+    # and adds the lockdown and module-signing kernel parameters.
+    cachyos-eac.enable = true;
+
+    # ddcutil, used by brightness-ctrl, needs the i2c character devices.
+    boot.kernelModules = ["i2c-dev"];
   };
 }
