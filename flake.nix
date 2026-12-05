@@ -102,7 +102,7 @@
     # Captures the helper Epic's launcher extracts, so nothing is installed by
     # hand. Pairs with the cachyos-eac kernel below.
     easyanticheat-eos = {
-      url = "github:nonetrix/eac-services";
+      url = "github:nonetrix/eac-services-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
