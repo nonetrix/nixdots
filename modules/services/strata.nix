@@ -4,7 +4,8 @@
   ...
 }: {
   den.aspects.strata.homeManager = {pkgs, ...}: let
-    # `serve` and `bench` need these; every other command is standard library.
+    # `serve` and `bench` need these; every other command is standard library,
+    # except the launch screens, which are textual and rich.
     python = pkgs.python312.withPackages (ps:
       with ps; [
         jinja2
@@ -14,6 +15,8 @@
         pyyaml
         regex
         requests
+        rich
+        textual
         tqdm
         truststore
         zstandard
