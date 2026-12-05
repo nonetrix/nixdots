@@ -22,9 +22,11 @@
     nur.url = "github:nix-community/NUR";
     # Provides the low-latency PipeWire module.
     nix-gaming.url = "github:fufexan/nix-gaming";
-    # Signed CachyOS kernel for Easy Anti-Cheat. The release branch is built by
-    # its binary cache; its nixpkgs must not be overridden.
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # Signed CachyOS kernel for Easy Anti-Cheat. Master fetches the package
+    # from archive.cachyos.org; release points at mirror.cachyos.org, which
+    # serves rebuilt files that fail the pinned hashes. Its nixpkgs must not
+    # be overridden.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/master";
 
     # --- Desktop session and shell ---
 

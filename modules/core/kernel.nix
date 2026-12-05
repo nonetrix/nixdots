@@ -13,8 +13,5 @@
     # boot.kernelPackages to linux-cachyos-eac, swaps in the signed systemd,
     # and adds the lockdown and module-signing kernel parameters.
     cachyos-eac.enable = true;
-
-    # ddcutil, used by brightness-ctrl, needs the i2c character devices.
-    boot.kernelModules = ["i2c-dev"];
   };
 }

@@ -171,11 +171,15 @@ the `lsm=` list, and the kexec sysctl. It only accepts its own signed
 out-of-tree modules, so `ddcci_backlight` is no longer loaded and the
 `brightness-ctrl` script keeps using plain DDC/CI through `i2c-dev`.
 
-The kernel comes from the input's `release` branch, which its Hydra builds push
-to the `cache.lantian.pub` substituter configured in
-`hosts/desktop/default.nix`. Those settings only apply to the system that
-contains them, so the first switch has to pass the cache on the command line,
-otherwise Nix compiles the kernel locally:
+The kernel comes from the input's `master` branch, which downloads the signed
+package from `archive.cachyos.org`. The `release` branch instead points at
+`mirror.cachyos.org`, which has served rebuilt copies of the same filename that
+fail the pinned hash (`hash mismatch in fixed-output derivation
+…linux-cachyos-eac…pkg.tar.zst`). The flake's Hydra builds push to the
+`cache.lantian.pub` substituter configured in `hosts/desktop/default.nix`.
+Those settings only apply to the system that contains them, so the first switch
+has to pass the cache on the command line, otherwise Nix builds the kernel
+locally:
 
 ```sh
 sudo nixos-rebuild switch --flake .#desktop \
