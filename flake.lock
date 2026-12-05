@@ -357,11 +357,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796431671,
-        "narHash": "sha256-n5xULmD0qSmtCad3p/U9lbpJak//aDrOKxuNZXsBh3Y=",
+        "lastModified": 1796432208,
+        "narHash": "sha256-r+FAxneSDzEbgzn+52SbcWoxhShlv3eDUM1x6ZcZehg=",
         "owner": "nonetrix",
         "repo": "eac-services",
-        "rev": "5896968e260907ac6e8dfe3769c290c95c3f39b3",
+        "rev": "7a92f6f2ffe48e5d3fb39fff3257b89f69cbb163",
         "type": "github"
       },
       "original": {
