@@ -2,6 +2,7 @@
   den.aspects.gaming = {
     includes = [
       (den.batteries.unfree ["steam" "steam-unwrapped"])
+      den.aspects.easyanticheat
     ];
 
     nixos = {pkgs, ...}: {

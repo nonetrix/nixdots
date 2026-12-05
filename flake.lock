@@ -335,6 +335,41 @@
         "type": "github"
       }
     },
+    "eac-src": {
+      "flake": false,
+      "locked": {
+        "path": "./vendor/eac",
+        "type": "path"
+      },
+      "original": {
+        "path": "./vendor/eac",
+        "type": "path"
+      },
+      "parent": [
+        "easyanticheat-eos"
+      ]
+    },
+    "easyanticheat-eos": {
+      "inputs": {
+        "eac-src": "eac-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796431671,
+        "narHash": "sha256-n5xULmD0qSmtCad3p/U9lbpJak//aDrOKxuNZXsBh3Y=",
+        "owner": "nonetrix",
+        "repo": "eac-services",
+        "rev": "5896968e260907ac6e8dfe3769c290c95c3f39b3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nonetrix",
+        "repo": "eac-services",
+        "type": "github"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -1353,6 +1388,7 @@
         "dsearch": "dsearch",
         "dux-greeter": "dux-greeter",
         "dux-plugins": "dux-plugins",
+        "easyanticheat-eos": "easyanticheat-eos",
         "home-manager": "home-manager",
         "hosts": "hosts",
         "hypr-dynamic-cursors": "hypr-dynamic-cursors",

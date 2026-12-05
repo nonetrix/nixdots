@@ -98,6 +98,14 @@
 
     # --- Applications and services ---
 
+    # Easy Anti-Cheat (Epic Online Services) socket and systemd service.
+    # Captures the helper Epic's launcher extracts, so nothing is installed by
+    # hand. Pairs with the cachyos-eac kernel below.
+    easyanticheat-eos = {
+      url = "github:nonetrix/eac-services";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Declarative Neovim configuration.
     nixvim = {
       url = "github:nix-community/nixvim";
