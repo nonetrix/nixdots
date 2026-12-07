@@ -8,10 +8,10 @@
     flatpak
     keyring
     bluetooth
-    # Audio and its media-key bridge are not tied to a graphical session, so a
-    # terminal-only machine still gets them.
+    # Audio is not tied to a graphical session, so a terminal-only machine
+    # still gets it. Bluetooth media keys come from the shell's BlueZ bridge,
+    # not from bluez's mpris-proxy.
     pipewire
-    mprisProxy
     scripts
   ];
 

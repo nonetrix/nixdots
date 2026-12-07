@@ -78,6 +78,13 @@
       settings = {
         blurEnabled = true;
 
+        # Route Bluetooth headset controls through DMS. The backend registers
+        # one player with BlueZ and applies its commands to
+        # MprisController.activePlayer, so a press hits the same player the bar
+        # shows. bluez's mpris-proxy registers every session player separately
+        # and cannot follow that selection, which is why it is not enabled.
+        bluetoothMprisEnabled = true;
+
         # Quickshell panel motion: 0 = Standard, 1 = Directional, 2 = Depth,
         # 3 = Fluid. Spring: 0 = Smooth, 1 = Balanced, 2 = Playful.
         motionEffect = 1;

@@ -140,7 +140,6 @@ modules/
     strata.nix             Strata Terminal, in an FHS environment
     dsearch.nix            indexed file search for the launcher
     pipewire.nix           audio and its low-latency configuration
-    mpris-proxy.nix        routes Bluetooth media keys to MPRIS
   scripts/
     default.nix            packages the scripts below
     tedit.sh               $EDITOR wrapper with a sudo fallback
