@@ -23,7 +23,7 @@
       ]);
 
     terminal = pkgs.stdenvNoCC.mkDerivation {
-      name = "strata-terminal";
+      name = "strata-ai";
       src = inputs.strata;
 
       dontConfigure = true;
@@ -36,16 +36,18 @@
       installPhase = ''
         mkdir -p $out/share/strata $out/bin
         cp -a terminal/. $out/share/strata/
-        makeWrapper ${python}/bin/python3 $out/bin/strata \
+        makeWrapper ${python}/bin/python3 $out/bin/strata-ai \
           --add-flags $out/share/strata/strata.py \
           --set PYTHONNOUSERSITE 1
       '';
     };
 
     # The engine it downloads wants a /lib64 loader and only arrives at run
-    # time, so it cannot be patched on the way in.
+    # time, so it cannot be patched on the way in. buildFHSEnv names its
+    # launcher after `name`, which keeps this off the `strata` command that the
+    # file manager owns.
     strata = pkgs.buildFHSEnv {
-      name = "strata";
+      name = "strata-ai";
 
       targetPkgs = pkgs':
         with pkgs'; [
@@ -54,11 +56,12 @@
           zlib
           libxcb
           libXau
-          # Names the card in `strata launch --plan` and in the feed it picks.
+          # Names the card in `strata-ai launch --plan` and in the feed it
+          # picks.
           pciutils
         ];
 
-      runScript = "${terminal}/bin/strata";
+      runScript = "${terminal}/bin/strata-ai";
     };
   in {
     home.packages = [strata];

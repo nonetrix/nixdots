@@ -37,8 +37,8 @@
       targets.qt.enable = false;
 
       fonts = {
-        # Font sizes in points. Stylix forwards these to Qt, Luciole, Ghostty,
-        # and its own targets, so this is the only place to edit them.
+        # Font sizes in points. Stylix forwards these to Qt, Ghostty, and its
+        # own targets, so this is the only place to edit them.
         sizes = {
           applications = 12;
           desktop = 10;

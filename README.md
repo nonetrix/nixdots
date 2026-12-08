@@ -113,7 +113,7 @@ modules/
       default.nix          what the theming aspect includes
       stylix.nix           palette, fonts, icons, cursor, opacity
       qt.nix               qt6ct and the Breeze style
-      luciole.nix          Luciole palette generated from Stylix
+      strata.nix           Strata file manager palette generated from Stylix
     apps/
       default.nix          what the applications aspect includes
       default-programs.nix   default handlers for common file types
@@ -125,7 +125,7 @@ modules/
       spotify.nix          Spicetify-patched Spotify
       virt-manager.nix     virtual machines
     fcitx.nix              input method (Mozc)
-    luciole.nix            Luciole file manager and file picker
+    strata-file-manager.nix  Strata file manager, file chooser, and "Open file location"
     xdg-portal.nix         desktop portals
     assets/start.wav       login sound
   shell/
@@ -137,7 +137,8 @@ modules/
     packages.nix           CLI packages for the user profile
   services/
     llama-cpp.nix          local models on ROCm
-    strata.nix             Strata Terminal, in an FHS environment
+    strata.nix             Strata Terminal, in an FHS environment, as `strata-ai`
+                           so it leaves the `strata` command to the file manager
     dsearch.nix            indexed file search for the launcher
     pipewire.nix           audio and its low-latency configuration
   scripts/
