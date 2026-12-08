@@ -35,7 +35,7 @@
         "image/avif" = ["imv.desktop"];
         "image/svg" = ["imv.desktop"];
         "image/gif" = ["imv.desktop"];
-        "inode/directory" = ["folio.desktop"];
+        "inode/directory" = ["dev.noctalia.luciole.desktop"];
         "text/plain" = ["neovide.desktop"];
         "text/reg" = ["neovide.desktop"];
         "application/zip" = ["org.kde.ark.desktop"];

@@ -113,7 +113,7 @@ modules/
       default.nix          what the theming aspect includes
       stylix.nix           palette, fonts, icons, cursor, opacity
       qt.nix               qt6ct and the Breeze style
-      omarchy.nix          Omarchy theme files for Folio and friends
+      luciole.nix          Luciole palette generated from Stylix
     apps/
       default.nix          what the applications aspect includes
       default-programs.nix   default handlers for common file types
@@ -125,7 +125,7 @@ modules/
       spotify.nix          Spicetify-patched Spotify
       virt-manager.nix     virtual machines
     fcitx.nix              input method (Mozc)
-    folio.nix              Folio document viewer
+    luciole.nix            Luciole file manager and file picker
     xdg-portal.nix         desktop portals
     assets/start.wav       login sound
   shell/

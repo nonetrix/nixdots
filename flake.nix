@@ -106,6 +106,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Native Wayland file manager and FileChooser portal backend. Its own
+    # nixpkgs pin is left alone: overriding it changes the derivation hash and
+    # misses the noctalia.cachix.org binary cache.
+    luciole.url = "github:noctalia-dev/luciole";
+
     # Declarative Neovim configuration.
     nixvim = {
       url = "github:nix-community/nixvim";

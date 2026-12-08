@@ -3,7 +3,7 @@
     includes = with den.aspects; [
       stylixTheme
       qtTheme
-      omarchyTheme
+      lucioleTheme
     ];
 
     nixos = {lib, ...}: {

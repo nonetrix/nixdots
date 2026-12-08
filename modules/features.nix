@@ -29,7 +29,7 @@
     theming
     xdgPortal
     fcitx
-    folio
+    luciole
     defaultPrograms
   ];
 

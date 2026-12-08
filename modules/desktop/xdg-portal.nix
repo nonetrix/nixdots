@@ -7,8 +7,9 @@
 
       config.hyprland = {
         default = ["hyprland;gtk"];
-        # Folio serves the file chooser through its own portal backend.
-        "org.freedesktop.impl.portal.FileChooser" = ["folio"];
+        # Luciole serves the file chooser through its own portal backend,
+        # falling back to GTK when it is not running.
+        "org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
       };
     };
 
