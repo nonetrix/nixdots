@@ -81,7 +81,6 @@ modules/
   defaults.nix             state versions and global defaults
   noah.nix                 user aspect and Home Manager modules
   features.nix             optional feature groups chosen by each host
-  development.nix          compilers, interpreters, and package managers
   core/
     gpu-amd.nix            ROCm support for the RX 6800
     kernel.nix             signed CachyOS EAC kernel
@@ -129,6 +128,8 @@ modules/
     strata-file-manager.nix  Strata file manager, file chooser, and "Open file location"
     xdg-portal.nix         desktop portals
     assets/start.wav       login sound
+  dev/
+    development.nix        compilers, interpreters, and package managers
   shell/
     zsh.nix                shell, aliases, and environment variables
     nvim.nix               NixVim
