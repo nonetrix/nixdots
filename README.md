@@ -68,87 +68,93 @@ at the machine it came from.
 ## Layout
 
 ```text
+.gitignore                 build results and other ignored paths
+License                    GNU GPL v3
+README.md                  this document
 flake.nix                  inputs and flake outputs
 flake.lock                 pinned input revisions
 manage.sh                  nixos-rebuild wrapper for .#desktop
-img/                       screenshots used in the documentation
 hosts/desktop/
   default.nix              the host aspect: settings and feature groups
   hardware-configuration.nix disk layout for this machine
+img/
+  screenshot.png           screenshot used in the documentation
 modules/
-  den.nix                  den flake module
-  hosts.nix                host and user declarations
-  defaults.nix             state versions and global defaults
-  noah.nix                 user aspect and Home Manager modules
-  features.nix             optional feature groups chosen by each host
   core/
+    bluetooth.nix          Bluetooth stack
+    flatpak.nix            Flatpak
     gpu-amd.nix            ROCm support for the RX 6800
     kernel.nix             signed CachyOS EAC kernel
-    udev.nix               udev rules (OpenRGB)
-    sshd.nix               the SSH daemon
-    podman.nix             rootless containers
-    flatpak.nix            Flatpak
     keyring.nix            GNOME keyring, used by apps that expect one
-    bluetooth.nix          Bluetooth stack
     ntp.nix                time synchronisation
+    podman.nix             rootless containers
+    sshd.nix               the SSH daemon
     stevenblack.nix        ad-blocking hosts file
+    udev.nix               udev rules (OpenRGB)
   desktop/
-    hyprland/
-      default.nix          what the Hyprland aspect includes
-      session.nix          the compositor, uwsm, and the Lua file list
-      idle.nix             hypridle: lock screen timing
-      general.lua          gaps, decoration, input
-      monitors.lua         monitor names and positions
-      rules.lua            window rules
-      bindings.lua         key bindings
-      workspaces.lua       workspace behaviour
-      autostart.lua        startup commands and the login sound
-    dms/
-      default.nix          what the DMS aspect includes
-      shell.nix            the shell: bar, launcher, plugins, and settings
-      bar.nix              bar layout
-      system.nix           plugin dependencies, pVPN, and ydotool
-      greeter.nix          the Dux Greeter login screen
-    theming/
-      default.nix          what the theming aspect includes
-      stylix.nix           palette, fonts, icons, cursor, opacity
-      qt.nix               qt6ct and the Breeze style
-      strata.nix           Strata file manager palette generated from Stylix
     apps/
-      default.nix          what the applications aspect includes
-      default-programs.nix   default handlers for common file types
       browsers.nix         Helium, Tor Browser, Ladybird
       creative.nix         Krita, Blender, GIMP, Inkscape, Kdenlive, OBS, Audacity
-      gaming.nix           Steam, Heroic, Prism Launcher, gamescope, MangoHud
+      default.nix          what the applications aspect includes
+      default-programs.nix   default handlers for common file types
+      gaming.nix           Steam, Heroic, Prism Launcher, gamescope, MangoHud, Easy Anti-Cheat
       media.nix            image, PDF, video, audio, and torrent clients
-      tools.nix            utilities, editors, and screenshot tools
       spotify.nix          Spicetify-patched Spotify
+      tools.nix            utilities, editors, and screenshot tools
       virt-manager.nix     virtual machines
+    assets/
+      start.wav            login sound
+    dms/
+      bar.nix              bar layout
+      default.nix          what the DMS aspect includes
+      greeter.nix          the Dux Greeter login screen
+      shell.nix            the shell: bar, launcher, plugins, and settings
+      system.nix           plugin dependencies, pVPN, and ydotool
+    hyprland/
+      autostart.lua        startup commands and the login sound
+      bindings.lua         key bindings
+      default.nix          what the Hyprland aspect includes
+      general.lua          gaps, decoration, input
+      idle.nix             hypridle: lock screen timing
+      monitors.lua         monitor names and positions
+      rules.lua            window rules
+      session.nix          the compositor, uwsm, and the Lua file list
+      workspaces.lua       workspace behaviour
+    theming/
+      default.nix          what the theming aspect includes
+      qt.nix               qt6ct and the Breeze style
+      strata.nix           Strata file manager palette generated from Stylix
+      stylix.nix           palette, fonts, icons, cursor, opacity
     fcitx.nix              input method (Mozc)
     strata-file-manager.nix  Strata file manager, file chooser, and "Open file location"
     xdg-portal.nix         desktop portals
-    assets/start.wav       login sound
   dev/
     development.nix        compilers, interpreters, and package managers
-  shell/
-    zsh.nix                shell, aliases, and environment variables
-    nvim.nix               NixVim
-    ghostty.nix            terminal
-    yazi.nix               file manager
-    btop.nix               system monitor
-    packages.nix           CLI packages for the user profile
-  services/
-    llama-cpp.nix          local models on ROCm
-    strata.nix             Strata Terminal, in an FHS environment, as `strata-ai`
-                           so it leaves the `strata` command to the file manager
-    dsearch.nix            indexed file search for the launcher
-    pipewire.nix           audio and its low-latency configuration
   scripts/
-    default.nix            packages the scripts below
-    tedit.sh               $EDITOR wrapper with a sudo fallback
     brightness-ctrl.sh     DDC/CI brightness for the external displays
+    default.nix            packages the scripts below
     extract.sh             unpacks archives by extension
     sha256-from-url.sh     prints the hash of a downloaded file
+    tedit.sh               $EDITOR wrapper with a sudo fallback
+  services/
+    dsearch.nix            indexed file search for the launcher
+    easyanticheat.nix      Epic's Easy Anti-Cheat socket and service (unfree)
+    llama-cpp.nix          local models on ROCm
+    pipewire.nix           audio and its low-latency configuration
+    strata.nix             Strata Terminal, in an FHS environment, as `strata-ai`
+                           so it leaves the `strata` command to the file manager
+  shell/
+    btop.nix               system monitor
+    ghostty.nix            terminal
+    nvim.nix               NixVim
+    packages.nix           CLI packages for the user profile
+    yazi.nix               file manager
+    zsh.nix                shell, aliases, and environment variables
+  defaults.nix             state versions and global defaults
+  den.nix                  den flake module
+  features.nix             optional feature groups chosen by each host
+  hosts.nix                host and user declarations
+  noah.nix                 user aspect and Home Manager modules
 ```
 
 Each file under `modules/` defines one or more den aspects, and `import-tree`
