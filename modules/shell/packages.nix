@@ -23,6 +23,7 @@
       trashy
       alejandra
       opencode
+      deepseek-harness
       wl-clipboard
       bc
       ncdu
