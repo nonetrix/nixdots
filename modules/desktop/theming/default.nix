@@ -12,8 +12,6 @@
         default = true;
         description = "Whether applications blur their backgrounds.";
       };
-
-      config.nixdots.theme.blur = true;
     };
   };
 }
