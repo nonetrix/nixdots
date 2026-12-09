@@ -33,7 +33,15 @@
       };
 
       networking = {
-        networkmanager.enable = true;
+        networkmanager = {
+          enable = true;
+          # NextDNS resolvers, preferred over the DNS the router advertises
+          # over DHCP.
+          insertNameservers = [
+            "45.90.28.93"
+            "45.90.30.93"
+          ];
+        };
         firewall = {
           enable = true;
           # SSH is the only service this host exposes.
