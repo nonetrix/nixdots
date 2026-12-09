@@ -3,7 +3,16 @@
   inputs,
   ...
 }: {
-  den.aspects.dmsgreeter.nixos = {config, ...}: {
+  den.aspects.dmsgreeter.nixos = {
+    host,
+    lib,
+    config,
+    ...
+  }: let
+    # The greetd session shares the interactive user's DMS config at login.
+    # This machine declares exactly one user, in modules/hosts.nix.
+    interactiveUser = lib.head (lib.attrValues host.users);
+  in {
     imports = [inputs.dux-greeter.nixosModules.default];
 
     # Runs a greetd session with the same Hyprland build as the desktop.
@@ -27,7 +36,7 @@
       };
 
       # Share the user's DMS theme, fonts and wallpaper at login.
-      configHome = config.users.users.noah.home;
+      configHome = config.users.users.${interactiveUser.userName}.home;
     };
   };
 }

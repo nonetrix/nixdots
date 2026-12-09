@@ -32,10 +32,11 @@ dotfiles.
 - The btrfs layout in `hosts/desktop/hardware-configuration.nix`: a single
   NVMe disk with `home` and `nix` subvolumes plus a separate EFI partition.
   Regenerate that file on any other machine.
-- The user `noah`, declared in `modules/hosts.nix` and defined by the
-  `define-user`, `primary-user`, and `user-shell` batteries in
-  `modules/noah.nix`. Change those and the extra groups in
-  `hosts/desktop/default.nix` if you use another name.
+- The user `noah`, declared in `modules/hosts.nix` and configured by the
+  aspect of the same name in `modules/noah.nix`; den matches a user to its
+  aspect by name. Feature modules never hardcode the account — they read the
+  host's user registry (`host.users`) or use den's `user` class — so changing
+  the name only touches those two files.
 
 ## Install
 

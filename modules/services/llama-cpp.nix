@@ -4,12 +4,18 @@
   ...
 }: {
   den.aspects.llamaCpp.nixos = {
+    host,
+    lib,
     config,
     pkgs,
     ...
   }: let
     # ROCm build for the AMD GPU.
     llamaPackage = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.rocm;
+
+    # The router serves the host's interactive account. This machine declares
+    # exactly one user, in modules/hosts.nix.
+    interactiveUser = lib.head (lib.attrValues host.users);
 
     bonsai = pkgs.fetchurl {
       url = "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/resolve/main/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf";
@@ -25,8 +31,6 @@
       url = "https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/main/Hy-MT3-7B-Q4_K_M.gguf";
       sha256 = "e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9";
     };
-
-
 
     presets = pkgs.writeText "llama-models.ini" ''
       version = 1
@@ -63,7 +67,6 @@
       repeat-penalty = 1.05
       load-on-startup = false
     '';
-
   in {
     environment.systemPackages = [
       llamaPackage
@@ -79,8 +82,8 @@
         ExecStart = "${llamaPackage}/bin/llama-server --host 127.0.0.1 --port 8081 --models-preset ${presets} --models-max 2 --sleep-idle-seconds 300";
         Restart = "on-failure";
         RestartSec = 5;
-        User = config.users.users.noah.name;
-        Group = config.users.users.noah.group;
+        User = interactiveUser.userName;
+        Group = config.users.users.${interactiveUser.userName}.group;
       };
     };
   };

@@ -15,6 +15,11 @@
       den.batteries.host-aspects
     ];
 
+    # OS-level account settings. Den's `user` class routes these to
+    # users.users.<userName> on whatever host this user lives, so no feature
+    # module needs to know the name.
+    user.extraGroups = ["video" "audio"];
+
     homeManager = {
       imports = [
         inputs.spicetify-nix.homeManagerModules.default

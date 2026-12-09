@@ -58,11 +58,6 @@
         };
       };
 
-      users.users.noah = {
-        description = "noah";
-        extraGroups = ["video" "audio"];
-      };
-
       nixpkgs.overlays = [inputs.nur.overlays.default];
 
       # Home Manager uses the system package set so both see the NUR overlay.
