@@ -106,6 +106,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Ladybird alpha, packaged from upstream's AppImage and tracking its
+    # weekly releases; the nixpkgs snapshot lags behind.
+    ladybird = {
+      url = "github:BenJGadd/ladybird-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Strata file manager: folder handler, FileChooser portal backend, and the
     # "Open file location" service. Unrelated to the Strata Terminal sources
     # below.

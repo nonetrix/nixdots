@@ -1091,6 +1091,26 @@
         "type": "github"
       }
     },
+    "ladybird": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796928679,
+        "narHash": "sha256-VMcQb489hscFigrS2RQedmvdc72KAUjYPHOGiM0rCXw=",
+        "owner": "BenJGadd",
+        "repo": "ladybird-nix",
+        "rev": "f69997772e6d702844360b354ffa4bf8c4badb0b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BenJGadd",
+        "repo": "ladybird-nix",
+        "type": "github"
+      }
+    },
     "llama-cpp": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -1431,6 +1451,7 @@
         "hyprsplit": "hyprsplit",
         "import-tree": "import-tree",
         "kanji-lookup-dms": "kanji-lookup-dms",
+        "ladybird": "ladybird",
         "llama-cpp": "llama-cpp",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-gaming": "nix-gaming",
