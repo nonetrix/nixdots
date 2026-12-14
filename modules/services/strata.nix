@@ -33,9 +33,19 @@
 
       # strata.py imports strata_cli and strata_control from its own directory,
       # and finds data/, serve/ and tools/ beside it the same way.
+      # Upstream's Terminal package (tools/packaging/package_terminal.py) also
+      # grafts in engine-side files that are not part of terminal/ in a source
+      # checkout: third_party/strata-gguf-py (tools/_paths.py and setup.py's
+      # engine_src() look for it in the install root, so the preparation tools
+      # fail with "gguf-py was not found" without it) and the Mac-only
+      # metal/tools/ the Mac installer runs by path.
       installPhase = ''
         mkdir -p $out/share/strata $out/bin
         cp -a terminal/. $out/share/strata/
+        mkdir -p $out/share/strata/third_party
+        cp -a engine/third_party/strata-gguf-py $out/share/strata/third_party/
+        mkdir -p $out/share/strata/metal/tools
+        cp -a engine/metal/tools/metal_repack.py engine/metal/tools/stream_experts.py $out/share/strata/metal/tools/
         makeWrapper ${python}/bin/python3 $out/bin/strata-ai \
           --add-flags $out/share/strata/strata.py \
           --set PYTHONNOUSERSITE 1
