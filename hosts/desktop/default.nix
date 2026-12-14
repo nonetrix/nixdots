@@ -10,6 +10,9 @@
       kernel
       udev
 
+      # Voice-to-text dictation (Cohere Transcribe on the CPU).
+      voxtype
+
       # Feature groups this machine opts into.
       base
       remote

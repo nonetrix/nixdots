@@ -151,6 +151,13 @@
     };
     # StevenBlack ad-blocking hosts file.
     hosts.url = "github:StevenBlack/hosts";
+    # Push-to-talk voice-to-text. The nixpkgs package predates the Cohere
+    # engine, so track the upstream flake, whose onnx variant runs Cohere
+    # Transcribe on the CPU (no VRAM) and ships a Home Manager module.
+    voxtype = {
+      url = "github:peteonrails/voxtype/v1.3.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Kanji lookup and OCR plugin for DMS.
     kanji-lookup-dms = {
       url = "github:nonetrix/kanji-lookup-dms";

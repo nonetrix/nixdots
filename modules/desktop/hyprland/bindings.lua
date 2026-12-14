@@ -20,6 +20,11 @@ hl.bind("Print", hl.dsp.exec_cmd("dms ipc call quickCapture screenshot region ed
 hl.bind("CTRL + Print", hl.dsp.exec_cmd("dms ipc call quickCapture screenshot full edit"))
 hl.bind(mod .. " + p", hl.dsp.exec_cmd("wl-copy $(hyprpicker)"))
 
+-- Voxtype dictation: hold Super+D and speak, release to transcribe at the
+-- cursor. Super+V is already the DMS clipboard, so voxtype takes Super+D.
+hl.bind(mod .. " + d", hl.dsp.exec_cmd("voxtype record start"))
+hl.bind(mod .. " + d", hl.dsp.exec_cmd("voxtype record stop"), {release = true})
+
 hl.bind(mod .. " + h", hl.dsp.focus({direction = "left"}))
 hl.bind(mod .. " + l", hl.dsp.focus({direction = "right"}))
 hl.bind(mod .. " + k", hl.dsp.focus({direction = "up"}))
