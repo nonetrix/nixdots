@@ -26,6 +26,7 @@
         inputs.nixvim.homeModules.nixvim
         inputs.dsearch.homeModules.default
         inputs.dms.homeModules.dank-material-shell
+        inputs.pods.homeManagerModules.default
       ];
     };
   };

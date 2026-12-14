@@ -28,6 +28,7 @@
     dmsgreeter
     theming
     xdgPortal
+    airpods
     fcitx
     strataFileManager
     defaultPrograms

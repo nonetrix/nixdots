@@ -113,6 +113,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # AirPods control and a high-quality AACP microphone that keeps playback
+    # on A2DP. Stem track controls stay with the DMS BlueZ bridge, not
+    # mpris-proxy.
+    pods = {
+      url = "github:superultrainc/pods";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Strata file manager: folder handler, FileChooser portal backend, and the
     # "Open file location" service. Unrelated to the Strata Terminal sources
     # below.
