@@ -81,10 +81,16 @@
         settings = {
           auto-optimise-store = true;
           experimental-features = ["nix-command" "flakes"];
-          # Binary cache of the CachyOS EAC kernel. Without it Nix would have to
-          # compile the kernel locally.
-          substituters = ["https://cache.lantian.pub/lantian"];
-          trusted-public-keys = ["lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="];
+          # Binary caches: lantian for the CachyOS EAC kernel, tokoro for
+          # Ladybird. Without them Nix would have to compile both locally.
+          substituters = [
+            "https://cache.lantian.pub/lantian"
+            "https://tokoro.cachix.org"
+          ];
+          trusted-public-keys = [
+            "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+            "tokoro.cachix.org-1:ELJbO4Qp3QtnUmo2TcIKf3bhkF4vzy5OXl2vCOkUK2k="
+          ];
         };
 
         gc = {

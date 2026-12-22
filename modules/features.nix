@@ -4,7 +4,6 @@
   # gaming, or containers entirely.
   den.aspects.base.includes = with den.aspects; [
     ntp
-    stevenBlack
     flatpak
     keyring
     bluetooth

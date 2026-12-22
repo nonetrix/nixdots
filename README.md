@@ -89,7 +89,6 @@ modules/
     ntp.nix                time synchronisation
     podman.nix             rootless containers
     sshd.nix               the SSH daemon
-    stevenblack.nix        ad-blocking hosts file
     udev.nix               udev rules (OpenRGB)
   desktop/
     apps/
@@ -184,15 +183,16 @@ package from `archive.cachyos.org`. The `release` branch instead points at
 `mirror.cachyos.org`, which has served rebuilt copies of the same filename that
 fail the pinned hash (`hash mismatch in fixed-output derivation
 …linux-cachyos-eac…pkg.tar.zst`). The flake's Hydra builds push to the
-`cache.lantian.pub` substituter configured in `hosts/desktop/default.nix`.
-Those settings only apply to the system that contains them, so the first switch
-has to pass the cache on the command line, otherwise Nix builds the kernel
-locally:
+`cache.lantian.pub` substituter configured in `hosts/desktop/default.nix`;
+Ladybird's builds push to the `tokoro.cachix.org` substituter configured
+alongside it. Those settings only apply to the system that contains them, so
+the first switch has to pass the caches on the command line, otherwise Nix
+builds the kernel and Ladybird locally:
 
 ```sh
 sudo nixos-rebuild switch --flake .#desktop \
-  --option substituters https://cache.lantian.pub/lantian \
-  --option trusted-public-keys "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+  --option substituters "https://cache.lantian.pub/lantian https://tokoro.cachix.org" \
+  --option trusted-public-keys "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= tokoro.cachix.org-1:ELJbO4Qp3QtnUmo2TcIKf3bhkF4vzy5OXl2vCOkUK2k="
 ```
 
 After that `./manage.sh` uses the configured substituter on its own. The kernel

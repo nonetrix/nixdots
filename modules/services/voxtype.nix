@@ -131,6 +131,12 @@
         cohere = {
           model = "${cohereModel}";
           language = "en";
+          # Load the model when recording starts instead of preloading it
+          # at daemon start: the fp16 model is ~8 GB resident, so without
+          # this the daemon holds that much RAM from login. Loading runs
+          # in the background while audio captures, and the model is
+          # dropped after transcription, leaving just the idle daemon.
+          on_demand_loading = true;
         };
         # The built-in evdev hotkey would need input-group membership, which
         # lets every program read every keystroke. Hyprland drives the daemon

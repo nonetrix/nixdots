@@ -51,8 +51,8 @@
           package = pkgs.noto-fonts;
         };
         monospace = {
-          name = "JetBrainsMono Nerd Font";
-          package = pkgs.nerd-fonts.jetbrains-mono;
+          name = "OpenMono Nerd";
+          package = pkgs.openmono-nerd;
         };
         emoji = {
           name = "JoyPixels";

@@ -7,28 +7,6 @@
   }: let
     colors = config.lib.stylix.colors;
 
-    # Upstream qt6ct ignores KDE color schemes. This is the AUR qt6ct-kde
-    # patch, which reads a .colors file through KColorScheme.
-    qt6ct-kde = pkgs.kdePackages.qt6ct.overrideAttrs (old: {
-      buildInputs =
-        (old.buildInputs or [])
-        ++ (with pkgs.kdePackages; [
-          qtdeclarative
-          kconfig
-          kcolorscheme
-          kiconthemes
-        ]);
-
-      patches =
-        (old.patches or [])
-        ++ [
-          (pkgs.fetchpatch {
-            url = "https://raw.githubusercontent.com/ilya-fedin/nur-repository/master/pkgs/qt6ct/qt6ct-shenanigans.patch";
-            hash = "sha256-uqsrcUrUkN46Eu3V1OwPYiPt7QNNZqaUmJ50a4bR9CA=";
-          })
-        ];
-    });
-
     # KDE color schemes store colors as decimal "r,g,b" triples.
     triple = name: lib.concatStringsSep "," (map (c: colors."${name}-rgb-${c}") ["r" "g" "b"]);
 
@@ -98,7 +76,9 @@
       enable = true;
       platformTheme = {
         name = "qt6ct";
-        package = [qt6ct-kde];
+        # NUR's qt6ct already carries the KDE patches (reads a .colors file
+        # through KColorScheme); nixpkgs' qt6ct does not.
+        package = [pkgs.nur.repos.ilya-fedin.qt6ct];
       };
       style = {
         name = "Breeze";

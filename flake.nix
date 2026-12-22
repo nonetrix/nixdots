@@ -106,12 +106,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Ladybird alpha, packaged from upstream's AppImage and tracking its
-    # weekly releases; the nixpkgs snapshot lags behind.
-    ladybird = {
-      url = "github:BenJGadd/ladybird-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Ladybird alpha, built from the latest upstream release tag; the nixpkgs
+    # snapshot lags behind. Not following nixpkgs: the binary cache configured
+    # in hosts/desktop/default.nix only hits with this input's own pinned
+    # nixpkgs, so updating this input moves both together.
+    ladybird.url = "github:Tokor0/ladybird-flake";
 
     # AirPods control and a high-quality AACP microphone that keeps playback
     # on A2DP. Stem track controls stay with the DMS BlueZ bridge, not
@@ -149,8 +148,6 @@
       url = "github:duxlabs-dev/dux-search";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # StevenBlack ad-blocking hosts file.
-    hosts.url = "github:StevenBlack/hosts";
     # Push-to-talk voice-to-text. The nixpkgs package predates the Cohere
     # engine, so track the upstream flake, whose onnx variant runs Cohere
     # Transcribe on the CPU (no VRAM) and ships a Home Manager module.
